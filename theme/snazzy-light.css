@@ -1,0 +1,87 @@
+/*
+    Name: Snazzy Light Theme for CodeMirror
+    Converted from the VS Code Snazzy Light theme.
+*/
+
+.cm-s-snazzy-light.CodeMirror {
+    background: #FAFBFC;
+    color: #565869;
+}
+.cm-s-snazzy-light div.CodeMirror-selected {
+    background: #2DAE5822; /* Verde con opacidad */
+}
+.cm-s-snazzy-light .CodeMirror-gutters {
+    background: #F3F4F5;
+    border-right: 1px solid #E9EAEB;
+}
+.cm-s-snazzy-light .CodeMirror-guttermarker {
+    color: #DE4123;
+}
+.cm-s-snazzy-light .CodeMirror-guttermarker-subtle {
+    color: #ADB1C2;
+}
+.cm-s-snazzy-light .CodeMirror-linenumber {
+    color: #ADB1C2;
+}
+.cm-s-snazzy-light .CodeMirror-cursor {
+    border-left: 1px solid #565869;
+}
+
+/* Syntax Highlighting */
+.cm-s-snazzy-light .cm-comment {
+    color: #ADB1C2;
+}
+.cm-s-snazzy-light .cm-string, .cm-s-snazzy-light .cm-string-2 {
+    color: #2DAE58; /* Verde */
+}
+.cm-s-snazzy-light .cm-number {
+    color: #B38700; /* Ocre */
+}
+.cm-s-snazzy-light .cm-variable {
+    color: #565869; /* Color de texto por defecto */
+}
+.cm-s-snazzy-light .cm-variable-2 { /* Parámetros, self, etc. */
+    color: #CF9C00; /* Naranja */
+}
+.cm-s-snazzy-light .cm-def { /* Definiciones de función/clase */
+    color: #11658F; /* Azul oscuro */
+}
+.cm-s-snazzy-light .cm-keyword {
+    color: #DE4123; /* Rojo/Naranja */
+}
+.cm-s-snazzy-light .cm-operator {
+    color: #DE4123;
+}
+.cm-s-snazzy-light .cm-atom { /* Booleans (True, False), None */
+    color: #B38700;
+}
+.cm-s-snazzy-light .cm-meta {
+    color: #CF9C00;
+}
+.cm-s-snazzy-light .cm-tag {
+    color: #DE4123;
+}
+.cm-s-snazzy-light .cm-attribute {
+    color: #13BBB7; /* Turquesa */
+}
+.cm-s-snazzy-light .cm-qualifier {
+    color: #13BBB7;
+}
+.cm-s-snazzy-light .cm-property {
+    color: #CF9C00;
+}
+.cm-s-snazzy-light .cm-bracket {
+    color: #565869;
+}
+.cm-s-snazzy-light .cm-error {
+    background: #DE4123;
+    color: #FAFBFC;
+}
+
+.cm-s-snazzy-light .CodeMirror-activeline-background {
+    background: #E9EAEB;
+}
+.cm-s-snazzy-light .CodeMirror-matchingbracket {
+    outline: 1px solid #ADB1C2;
+    color: #565869 !important;
+}

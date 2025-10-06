@@ -11,7 +11,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CherryPy Code Editor - GCLC</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=1.2">
     <link rel="stylesheet" href="css/simplescrollbars.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
     <link rel="stylesheet" href="theme/3024-day.css">
@@ -63,6 +63,8 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <link rel="stylesheet" href="theme/rubyblue.css">
     <link rel="stylesheet" href="theme/seti.css">
     <link rel="stylesheet" href="theme/shadowfox.css">
+    <link rel="stylesheet" href="theme/snazzy.css">
+    <link rel="stylesheet" href="theme/snazzy-light.css">
     <link rel="stylesheet" href="theme/solarized.css">
     <link rel="stylesheet" href="theme/the-matrix.css">
     <link rel="stylesheet" href="theme/tomorrow-night-bright.css">
@@ -86,6 +88,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <script src="js/skulpt-stdlib.js"></script>
     <script src="js/simplescrollbars.js"></script>
     <script src="https://apis.google.com/js/api.js" async defer></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
 </head>
 
 <body>
@@ -100,41 +103,53 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                 <div><h2 style="font-family:Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-weight: bolder; flex:1; flex-direction:row; display:flex; justify-content:flex-start; padding:0 0 0 20px; margin:5px 0 0 0"><span style="color: #FFFFFF; font-weight: lighter;"><span style="color: #f00">Cherry</span>py</span></h2></div>
                 <div><h5 style="font-family:Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-weight:lighter; flex:1; flex-direction:row; display:flex; justify-content:flex-start; padding:0 0 0 20px; margin:5px 0 10px 0; color: white ">Python that runs in your browser!</h5></div>
             </div>
-            <div class="col-md-6" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:40px">
-
+            <div class="col-md-6" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:20px; align-content: flex-end; flex-wrap: wrap;">
             </div>
         </div>
     </div>
 
     <div class="container-fluid">
-        <div class="row gx-1 justify-content-center">
-            <div class="col-md-6" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:20px">
-            </div>
-            <div class="col-md-6" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:20px">
-            </div>
-            <div class="col-md-6" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:20px">
-                <button style="margin-left:10px; font-size: small; height:35px" type="button" class="run" onclick="runCode()"> <span style='font-size:15px;'>&#11208;</span> Run Code</button>
-                <button style="margin-left:10px; font-size: small; height:35px" type="button" class="clear" onclick="clearOutput()"> <span style='font-size:15px;'>&#8635;</span> Clear</button>
-                <button style="margin-left:10px; font-size: small; height:35px" type="button" class="new" onclick="newSession()"> <span style='font-size:15px;'>&#11199;</span> New Code</button>
-                <button id="my-files-button" style="font-size: small; margin-left:10px; height:35px; align-self:end; margin-bottom: 2px" type="button" class="my-files"> <span style='font-size:15px;'>&#128193;</span> My Files</button>
-                <?php if (isset($_SESSION['user']) && strtolower($_SESSION['user']) == 'smartinezm@gimnasioloscerezos.edu.co'): ?>
-                    <button id="teacher-dashboard-button" style="font-size: small; margin-left:10px; height:35px; align-self:end; margin-bottom: 2px" type="button" class="my-files">
-                        <span style='font-size:15px;'>&#128270;</span> Teacher Panel
+        <div class="col-md-12">
+            <div class="row gx-1 justify-content-end">
+                <div class="col-md-2" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:20px">
+                </div>
+                <div class="col-md-3" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:20px">
+                </div>
+                <div class="col-md-7" style="flex:2; flex-direction:row; display:flex; justify-content:flex-end; padding-right:20px; height:40px">
+                    <button style="margin-left:10px; font-size: smaller; height:34px" type="button" class="run" onclick="runCode()"> <span style='font-size:19px;'>&#11208;</span> Run Code</button>
+                    <button style="margin-left:10px; font-size: small; height:34px" type="button" class="clear" onclick="clearOutput()"> <span style='font-size:19px;'>&#8635;</span> Clear</button>
+                    <button style="margin-left:10px; font-size: small; height:34px" type="button" class="new" onclick="newSession()"> <span style='font-size:19px;'>&#11199;</span> New Code</button>
+                    <button id="my-files-button" style="font-size: small; margin-left:10px; height:34px; margin-bottom: 2px" type="button" class="my-files"> <span style='font-size:19px;'>&#128193;</span> My Files</button>
+                    <?php if (isset($_SESSION['user']) && strtolower($_SESSION['user']) == 'smartinezm@gimnasioloscerezos.edu.co'): ?>
+                        <button id="teacher-dashboard-button" style="font-size: small; margin-left:10px; height:34px; margin-bottom: 2px" type="button" class="my-files">
+                            <span style='font-size:19px;'>&#128270;</span> Teacher Panel
+                        </button>
+                    <?php endif; ?>
+                    <!-- <button style="margin-left:10px; height:34px; font-size: smaller" type="button" class="colab" onclick="redirectColab()"> <svg width="24" height="24" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d=" M 665 375C 633 375 602 388 579 411C 556 434 543 465 543 498C 543 530 556 561 579 584C 602 607 633 620 665 620C 698 620 729 607 752 584C 775 561 788 530 788 498C 788 430 733 375 665 375C 665 375 665 375 665 375M 338 261C 390 261 440 278 481 310C 481 310 424 411 424 411C 401 388 370 375 338 375C 305 375 274 388 251 411C 228 434 215 465 215 498C 215 530 228 561 251 584C 274 607 305 620 338 620C 369 620 399 608 422 587C 422 587 480 686 480 686C 439 717 389 734 338 734C 275 734 215 709 171 665C 126 620 101 560 101 498C 101 367 207 261 338 261C 338 261 338 261 338 261M 665 261C 796 261 902 367 902 498C 902 628 796 734 665 734C 603 734 543 709 498 665C 454 620 429 560 429 498C 429 367 535 261 665 261C 665 261 665 261 665 261"/></svg> Google Colab</button> -->
+                    <button style="margin-left:10px; height:36px; padding-top:5px; font-size: small;" type="button" class="colab" onclick="redirectColab()">
+                        <svg width="22" height="22" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="#F9AB00" d="M 338 261 C 390 261 440 278 481 310 C 481 310 424 411 424 411 C 401 388 370 375 338 375 C 305 375 274 388 251 411 C 228 434 215 465 215 498 C 215 530 228 561 251 584 C 274 607 305 620 338 620 C 369 620 399 608 422 587 C 422 587 480 686 480 686 C 439 717 389 734 338 734 C 275 734 215 709 171 665 C 126 620 101 560 101 498 C 101 367 207 261 338 261 M 665 261 C 796 261 902 367 902 498 C 902 628 796 734 665 734 C 603 734 543 709 498 665 C 454 620 429 560 429 498 C 429 367 535 261 665 261"/>
+                            <path fill="#F47AB4" d="M 665 375 C 633 375 602 388 579 411 C 556 434 543 465 543 498 C 543 530 556 561 579 584 C 602 607 633 620 665 620 C 698 620 729 607 752 584 C 775 561 788 530 788 498 C 788 430 733 375 665 375"/>
+                        </svg>
+                        Google Colab
                     </button>
-                <?php endif; ?>
+                </div>
             </div>
         </div>
-        <div class="row gx-1 justify-content-center">
-            <div class="col-md-6">
-                <div id="code-editor">
-                    <p style="font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-size:18px; font-weight: lighter; justify-content: flex-start; padding: 0 0 0 5px; margin: -15px 0 7px 0">
+        <div class="resizable-container">
+            <div class="resizable-panel" id="editor-panel">
+                <div id="code-editor" style="height: 100%; display: flex; flex-direction: column;">
+                    <p style="font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-size:18px; font-weight: lighter; justify-content: flex-start; padding: 0 0 0 5px; margin: -4px 0 3px 0">
                         Code Editor
                     </p>
                 </div>
             </div>
-            <div class="col-md-6">
+
+            <div id="drag-bar"></div>
+
+            <div class="resizable-panel" id="output-panel">
                 <div class="output-container">
-                    <p style="font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-size:18px; font-weight: lighter; justify-content: flex-start; padding: 0 0 0 5px; margin: -11px 0 7px 0">
+                    <p style="font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-size:18px; font-weight: lighter; justify-content: flex-start; padding: 0 0 0 5px; margin: -3px 0 7px 0">
                         Output
                     </p>
                     <div id="output"></div>
@@ -153,6 +168,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                     <div id="turtle-canvas" class="modal-body"></div>
                 </div>
             </div>
+
         </div>
         <div class="row gx-1 justify-content-center">
             <div class="col-md-1" style="flex:1; flex-direction:row; display:flex; justify-content:flex-start; padding:20px 15px 0 20px">
@@ -224,16 +240,16 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                     <option value="yonce">yonce</option>
                     <option value="zenburn">zenburn</option>
                 </select>-->
-                <img class=image src="images/logo_cerezos_white.png" alt="Gimnasio Campestre Los Cerezos" width="55px" height="67px"><p style="font-family:Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: small; font-weight:lighter; flex:1; flex-direction:row; display:flex; justify-content:flex-start; padding:20px 0 0 20px; margin:10px 0 0 0; color: white ">Gimnasio Campestre Los Cerezos - 2024-2025<br>Powered by Mr. Santos M. - Coding Area Teacher</p>
+                <img class=image src="images/logo_cerezos_white.png" alt="Gimnasio Campestre Los Cerezos" width="55px" height="67px"><p style="font-family:Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-size: smaller; font-weight:lighter; flex:1; flex-direction:row; display:flex; justify-content:flex-start; padding:20px 0 0 20px; margin:10px 0 0 0; color: white ">Gimnasio Campestre Los Cerezos - 2024-2025<br>Powered by Mr. Santos M. - Coding Area Teacher</p>
                 <div class="col-md-2" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding: 20px 0 0 20px">
-                    <button style="margin-left:10px; height:35px; font-size: small" type="button" class="colab" onclick="redirectColab()"> <svg width="24" height="24" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d=" M 665 375C 633 375 602 388 579 411C 556 434 543 465 543 498C 543 530 556 561 579 584C 602 607 633 620 665 620C 698 620 729 607 752 584C 775 561 788 530 788 498C 788 430 733 375 665 375C 665 375 665 375 665 375M 338 261C 390 261 440 278 481 310C 481 310 424 411 424 411C 401 388 370 375 338 375C 305 375 274 388 251 411C 228 434 215 465 215 498C 215 530 228 561 251 584C 274 607 305 620 338 620C 369 620 399 608 422 587C 422 587 480 686 480 686C 439 717 389 734 338 734C 275 734 215 709 171 665C 126 620 101 560 101 498C 101 367 207 261 338 261C 338 261 338 261 338 261M 665 261C 796 261 902 367 902 498C 902 628 796 734 665 734C 603 734 543 709 498 665C 454 620 429 560 429 498C 429 367 535 261 665 261C 665 261 665 261 665 261"/></svg> Google Colab</button>
+                    <!-- <button style="margin-left:10px; height:34px; font-size: smaller" type="button" class="colab" onclick="redirectColab()"> <svg width="24" height="24" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d=" M 665 375C 633 375 602 388 579 411C 556 434 543 465 543 498C 543 530 556 561 579 584C 602 607 633 620 665 620C 698 620 729 607 752 584C 775 561 788 530 788 498C 788 430 733 375 665 375C 665 375 665 375 665 375M 338 261C 390 261 440 278 481 310C 481 310 424 411 424 411C 401 388 370 375 338 375C 305 375 274 388 251 411C 228 434 215 465 215 498C 215 530 228 561 251 584C 274 607 305 620 338 620C 369 620 399 608 422 587C 422 587 480 686 480 686C 439 717 389 734 338 734C 275 734 215 709 171 665C 126 620 101 560 101 498C 101 367 207 261 338 261C 338 261 338 261 338 261M 665 261C 796 261 902 367 902 498C 902 628 796 734 665 734C 603 734 543 709 498 665C 454 620 429 560 429 498C 429 367 535 261 665 261C 665 261 665 261 665 261"/></svg> Google Colab</button> -->
                 </div>
             </div>
-
+            <!--
             <div class="col-md-6" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding:40px 15px 0 0; align-items: flex-start;">
-                <div id="input-form" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:0; flex-wrap: wrap">
-                    <!-- <label for="course-name" style = "margin: 10px 0 0 20px; font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-weight: lighter; align-self:end">Course:</label>
-                        <input style="height:25px; margin:15px 0 0 10px; width: 120px" type="text" id="course-name" placeholder="Enter your course"><br> -->
+                <div id="input-form" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding-right:0; flex-wrap: no-wrap">
+                        <label for="course-name" style = "margin: 10px 0 0 20px; font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-weight: lighter; align-self:end">Course:</label>
+                        <input style="height:25px; margin:15px 0 0 10px; width: 120px" type="text" id="course-name" placeholder="Enter your course"><br>
                     <label for="course-selector" style="margin:10px 0 0 20px; font-family:Lato, Helvetica Neue, Helvetica, Arial, sans-serif; font-weight:lighter; font-size:small; align-self:end">Course:</label>
                     <select style="height:25px; margin:15px 0 0 10px; background:#ededed; font-size:small; border:0; border-color:#ededed" id="course-selector">
                         <option value=""></option>
@@ -251,12 +267,48 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                     <input style="height:25px; margin:15px 0 0 10px; width: 150px; background:#ededed; font-size:small; border:0; border-color:#ededed" type="text" id="exercise-name" placeholder="Enter exercise name"><br>
 
                     
-                    <button style="font-size: x-small; margin-left:30px !important; height:35px; align-self:end; margin-bottom: 2px" type="button" class="save" onclick="saveCode()"> <span style='font-size:15px;'>&#9112;</span> Save</button>
-                    <button id="download-button" style="font-size: x-small; margin-left:10px; height:35px; align-self:end; margin-bottom: 2px" type="button" class="download" onclick="downloadFile()"> <span style='font-size:15px;'>&#8628;</span> Download .py</button>
-                    <button id="share-button" style="font-size: x-small; margin-left:10px; height:35px; align-self:end; margin-bottom: 2px" type="button" class="share" onclick="shareURL()"> <span style='font-size:15px;'>&#8644;</span> Share URL</button>
+                    <button style="font-size: small; margin-left:30px !important; height:35px; align-self:end; margin-bottom: 2px" type="button" class="save" onclick="saveCode()"> <span style='font-size:15px;'>&#9112;</span> Save</button>
+                    <button id="download-button" style="font-size: small; margin-left:10px; height:35px; align-self:end; margin-bottom: 2px" type="button" class="download" onclick="downloadFile()"> <span style='font-size:15px;'>&#8628;</span> Download .py</button>
+                    <button id="share-button" style="font-size: small; margin-left:10px; height:35px; align-self:end; margin-bottom: 2px" type="button" class="share" onclick="shareURL()"> <span style='font-size:15px;'>&#8644;</span> Share URL</button>
                 </div>
             </div>
+            -->
+
+            <div class="col-md-6" style="flex:1; flex-direction:row; display:flex; justify-content:flex-end; padding:25px 15px 0 0; align-items: flex-start;">
+                <div id="input-form">
+                    <div class="form-fields-group">
+                        <div class="form-group">
+                            <label for="course-selector">Course:</label>
+                            <select style="width: 70px;" id="course-selector">
+                                <option value=""></option>
+                                <option value="free">free</option>
+                                <option value="6A">6th A</option>
+                                <option value="6B">6th B</option>
+                                <option value="7A">7th A</option>
+                                <option value="7B">7th B</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-name">Student:</label>
+                            <input style="width: 170px;" type="text" id="student-name" value="<?php echo htmlspecialchars($userName); ?>" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exercise-name">Exercise:</label>
+                            <input style="width: 170px;" type="text" id="exercise-name" placeholder="Enter exercise name">
+                        </div>
+                    </div>
+
+                    <div class="form-buttons-group">
+                        <button style="margin-left:10px; font-size: smaller; height:34px" type="button" class="save" onclick="saveCode()"> <span style='font-size:19px;'>&#9112; </span> Save</button>
+                        <button style="margin-left:10px; font-size: smaller; height:34px" id="download-button" style="font-size: small;" type="button" class="download" onclick="downloadFile()"> <span style='font-size:19px;'>&#8628; </span> Download .py</button>
+                        <button style="margin-left:10px; font-size: smaller; height:34px" id="share-button" style="font-size: small;" type="button" class="share" onclick="shareURL()"> <span style='font-size:19px;'>&#8644; </span> Share URL</button>
+                    </div>
+                </div>
             </div>
+
+        </div>
 
         <footer>
             <div class="container">
@@ -472,10 +524,15 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             }, 100); // Check every 100ms
         }
 
+
         function clearOutput() {
             // Limpia la consola y la ventana turtle
             const outputArea = document.getElementById("output");
             const turtleCanvas = document.getElementById("turtle-canvas");
+            // Restaura el ancho del panel del editor al 55%
+            document.getElementById('editor-panel').style.width = '55%';
+            // - Oculta la ventana modal de Turtle
+            document.getElementById('turtleModal').style.display = 'none';
 
             // Clear the content of the output and turtle canvas
             outputArea.innerHTML = '';
@@ -507,12 +564,18 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
             // Validar que los campos course-selector y exercise-name no estén vacíos o sean solo espacios
             if (!courseName || courseName.trim() === "") {
-                alert("The 'Course' field is required and cannot be empty.");
+                alert("\nOops! . . . \nThe 'Course' field is required and cannot be empty.");
+                /*Swal.fire({
+                    icon: 'error', // Puedes usar 'success', 'warning', 'error', 'info'
+                    title: 'Oops...',
+                    text: 'The 'Course' field is required and cannot be empty.',
+                    confirmButtonColor: '#ff5555' // Usa los colores de tu tema
+                });*/
                 return; // Detener la ejecución si el campo está vacío
             }
 
             if (!exerciseName || exerciseName.trim() === "") {
-                alert("The 'Exercise' field is required and cannot be empty or just spaces.");
+                alert("\nOops! . . . \nThe 'Exercise' field is required and cannot be empty or just spaces.");
                 return; // Detener la ejecución si el campo está vacío o solo tiene espacios
             }
 
@@ -557,9 +620,9 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                         // Redirigir al usuario a la URL de autorización
                         window.location.href = data.authUrl;
                     } else if (data.error) {
-                        alert('Error saving file on server: ' + data.error);
+                        alert('\nOops! . . . \nError saving file on server: ' + data.error);
                     } else {
-                        alert(`File saved on server successfully!\nNamed as: ${filename}.`);
+                        alert(`\nOk! . . . \nFile saved on server successfully! \n\nNamed as: \n${filename}`);
 
                         // --- LÓGICA AÑADIDA ---
                         currentFilename = filename; // Guardamos el nombre válido
@@ -595,19 +658,19 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    alert('Error saving file at the server.');
+                    alert('\nOops! . . . \nError saving file at the server.');
                 });
         }
 
         function downloadFile() {
             if (!currentFilename) {
-                alert("You must SAVE the file first before downloading.");
+                alert("\nOops! . . . \nYou must \'SAVE\' the file first before downloading.");
                 return;
             }
 
             // Verificamos si el código ha sido guaradado primero.
             if (!isCodeSaved) {
-                alert("Changes have been made to your code. You must SAVE these changes on the server before downloading the file.");
+                alert("\nOops! . . . \nChanges have been made to your code. \n\nYou must \'SAVE\' these changes on the server before downloading the file.");
                 return; // Detenemos la función aquí
             }
 
@@ -638,13 +701,13 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
         function shareURL() {
             if (!currentFilename) {
-                alert("You must SAVE the file first before sharing.");
+                alert("\nOops! . . . \nYou must \'SAVE\' the file first before sharing.");
                 return;
             }
 
             // Verificamos si el código ha sido guaradado primero.
             if (!isCodeSaved) {
-                alert("Changes have been made to your code. You must SAVE these changes on the server before share the file.");
+                alert("\nOops! . . . \nChanges have been made to your code. \n\nYou must \'SAVE\' these changes on the server before share the file.");
                 return; // Detenemos la función aquí
             }
 
@@ -680,11 +743,11 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
             navigator.clipboard.writeText(urlToShare)
                     .then(() => {
-                        alert(`URL copied to clipboard.\nYou can share it now: ${urlToShare}`);
+                        alert(`\nOk! . . . \nURL copied to your clipboard. \n\nYou can share it now as: \n${urlToShare}`);
                     })
                     .catch(err => {
                         console.error('Error copying to clipboard:', err);
-                        alert('Failed to copy URL.');
+                        alert('\nOops! . . . \nFailed to copy URL.');
                     });
             }
 
@@ -740,14 +803,14 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                     })
                     .catch(error => {
                         console.error('Error:', error);
-                        alert('Error loading code. There is no code with this file name. Please check the file name.');
+                        alert('\nOops! . . . \nError loading code. There is no code with this file name. \n\nPlease check the file name.');
                     });
             }
         };
 
         function newSession() {
             // Show a confirmation dialog
-            const userConfirmed = confirm("Make sure to save your work before continuing... Do you want to proceed?");
+            const userConfirmed = confirm("\nAlert! . . . \nWe are about to DELETE everything and start a NEW code. \nMake sure to 'SAVE' your work before continuing . . . \n\nDo you want to proceed?");
 
             if (userConfirmed) {
                 // Clear the code editor
@@ -854,7 +917,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
             // Si algún elemento no se encuentra, detenemos para evitar errores.
             if (!modal || !myFilesBtn || !closeBtn || !fileListContainer) {
-                console.error('The modal elements could not be found. Check the IDs in the HTML.');
+                console.error('The modal elements could not be found. \n\nCheck the IDs in the HTML.');
                 return;
             }
 
@@ -974,7 +1037,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
         }
         // --- TERMINA EL CÓDIGO PARA LA VENTANA MODAL "TURTLE" ---
 
-        // --- CÓDIGO PARA LA VENTANA MODAL DEL DOCENTE (VERSIÓN DESPLEGABLE) ---
+        /*// --- CÓDIGO PARA LA VENTANA MODAL DEL DOCENTE (VERSIÓN DESPLEGABLE) ---
         document.addEventListener('DOMContentLoaded', (event) => {
             const teacherButton = document.getElementById('teacher-dashboard-button');
             if (!teacherButton) return;
@@ -1051,7 +1114,134 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             window.onclick = function(event) { if (event.target == modal) modal.style.display = 'none'; }
         });
         // --- TERMINA EL CÓDIGO PARA LA VENTANA MODAL DEL DOCENTE ---
+        */
 
+        // --- CÓDIGO PARA LA VENTANA MODAL DEL DOCENTE (VERSIÓN JERÁRQUICA) ---
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const teacherButton = document.getElementById('teacher-dashboard-button');
+            if (!teacherButton) return;
+
+            const modal = document.getElementById('teacherFilesModal');
+            const closeBtn = modal.querySelector('.close-button');
+            const fileListContainer = document.getElementById('teacherFileListContainer');
+
+            teacherButton.onclick = function() {
+                fileListContainer.innerHTML = '<p>Loading all student files...</p>';
+                modal.style.display = 'block';
+
+                fetch('list_all_files.php')
+                    .then(response => response.json())
+                    .then(data => {
+                        fileListContainer.innerHTML = '';
+                        if (data.error) {
+                            fileListContainer.innerHTML = `<p>Error: ${data.error}</p>`;
+                            return;
+                        }
+
+                        // Nivel 1: Iterar sobre los Cursos
+                        for (const courseName in data) {
+                            const courseHeader = document.createElement('div');
+                            courseHeader.className = 'course-toggle';
+                            courseHeader.textContent = `Curso: ${courseName}`;
+                            fileListContainer.appendChild(courseHeader);
+
+                            const studentContainer = document.createElement('div');
+                            studentContainer.className = 'student-list-container';
+                            fileListContainer.appendChild(studentContainer);
+
+                            // Nivel 2: Iterar sobre los Estudiantes dentro del curso
+                            for (const studentName in data[courseName]) {
+                                const studentHeader = document.createElement('div');
+                                studentHeader.className = 'student-toggle';
+                                studentHeader.textContent = studentName.replace(/-/g, ' ');
+                                studentContainer.appendChild(studentHeader);
+
+                                // Nivel 3: Crea la lista de archivos (oculta)
+                                const ul = document.createElement('ul');
+                                ul.className = 'student-file-list';
+                                data[courseName][studentName].forEach(fileInfo => {
+                                    const exerciseName = fileInfo.filename.split('_')[2]?.replace('.py', '') || fileInfo.filename;
+                                    const li = document.createElement('li');
+                                    const a = document.createElement('a');
+                                    a.href = `index.php?file=${encodeURIComponent(fileInfo.filename)}`;
+                                    a.textContent = exerciseName;
+                                    const dateSpan = document.createElement('span');
+                                    dateSpan.className = 'file-date';
+                                    dateSpan.textContent = fileInfo.date;
+                                    li.appendChild(a);
+                                    li.appendChild(dateSpan);
+                                    ul.appendChild(li);
+                                });
+                                studentContainer.appendChild(ul);
+
+                                studentHeader.addEventListener('click', function(e) {
+                                    e.stopPropagation(); // Evita que el clic se propague al curso
+                                    const fileList = this.nextElementSibling;
+                                    if (fileList.style.display === 'block') {
+                                        fileList.style.display = 'none';
+                                    } else {
+                                        fileList.style.display = 'block';
+                                    }
+                                });
+                            }
+
+                            courseHeader.addEventListener('click', function() {
+                                const studentCont = this.nextElementSibling;
+                                if (studentCont.style.display === 'block') {
+                                    studentCont.style.display = 'none';
+                                } else {
+                                    document.querySelectorAll('.student-list-container').forEach(c => c.style.display = 'none');
+                                    studentCont.style.display = 'block';
+                                }
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error fetching student files:', error);
+                        fileListContainer.innerHTML = '<p>An error occurred while fetching files.</p>';
+                    });
+            }
+
+            closeBtn.onclick = function() { modal.style.display = 'none'; }
+            window.onclick = function(event) { if (event.target == modal) modal.style.display = 'none'; }
+        });
+
+        // --- LÓGICA PARA EL DIVISOR DESLIZABLE (VERSIÓN DEFINITIVA) ---
+        document.addEventListener('DOMContentLoaded', function () {
+            const dragBar = document.getElementById('drag-bar');
+            const leftPanel = document.getElementById('editor-panel');
+            const container = document.querySelector('.resizable-container');
+
+            let isResizing = false;
+
+            dragBar.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                isResizing = true;
+                document.addEventListener('mousemove', handleMouseMove);
+                document.addEventListener('mouseup', stopResize);
+            });
+
+            function handleMouseMove(e) {
+                if (!isResizing) return;
+                const containerRect = container.getBoundingClientRect();
+                let newLeftWidth = e.clientX - containerRect.left;
+
+                const minWidth = 150; // Ancho mínimo en píxeles
+                const maxWidth = container.clientWidth - minWidth;
+
+                if (newLeftWidth < minWidth) newLeftWidth = minWidth;
+                if (newLeftWidth > maxWidth) newLeftWidth = maxWidth;
+
+                // Ajustamos el ancho del panel izquierdo en porcentaje
+                leftPanel.style.width = (newLeftWidth / container.clientWidth) * 100 + '%';
+            }
+
+            function stopResize() {
+                isResizing = false;
+                document.removeEventListener('mousemove', handleMouseMove);
+                document.removeEventListener('mouseup', stopResize);
+            }
+        });
 
     </script>
 

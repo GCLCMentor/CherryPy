@@ -1,0 +1,87 @@
+/*
+    Name: Snazzy Theme for CodeMirror
+    Converted from the VS Code Snazzy theme.
+*/
+
+.cm-s-snazzy.CodeMirror {
+    background: #282a36;
+    color: #eff0eb;
+}
+.cm-s-snazzy div.CodeMirror-selected {
+    background: #44475a;
+}
+.cm-s-snazzy .CodeMirror-gutters {
+    background: #282a36;
+    border-right: 0px;
+}
+.cm-s-snazzy .CodeMirror-guttermarker {
+    color: #ff5c57;
+}
+.cm-s-snazzy .CodeMirror-guttermarker-subtle {
+    color: #78787e;
+}
+.cm-s-snazzy .CodeMirror-linenumber {
+    color: #78787e;
+}
+.cm-s-snazzy .CodeMirror-cursor {
+    border-left: 1px solid #97979b;
+}
+
+/* Syntax Highlighting */
+.cm-s-snazzy .cm-comment {
+    color: #78787e;
+}
+.cm-s-snazzy .cm-string, .cm-s-snazzy .cm-string-2 {
+    color: #5af78e;
+}
+.cm-s-snazzy .cm-number {
+    color: #ff6ac1;
+}
+.cm-s-snazzy .cm-variable {
+    color: #eff0eb; /* Default variable color */
+}
+.cm-s-snazzy .cm-variable-2 { /* Parameters, special variables like 'self' */
+    color: #f3f99d;
+}
+.cm-s-snazzy .cm-def { /* Function and class definitions */
+    color: #57c7ff;
+}
+.cm-s-snazzy .cm-keyword {
+    color: #ff6ac1;
+}
+.cm-s-snazzy .cm-operator {
+    color: #ff6ac1;
+}
+.cm-s-snazzy .cm-atom { /* Booleans (True, False), None */
+    color: #ff6ac1;
+}
+.cm-s-snazzy .cm-meta {
+    color: #f3f99d;
+}
+.cm-s-snazzy .cm-tag {
+    color: #ff6ac1;
+}
+.cm-s-snazzy .cm-attribute {
+    color: #5af78e;
+}
+.cm-s-snazzy .cm-qualifier {
+    color: #5af78e;
+}
+.cm-s-snazzy .cm-property {
+    color: #f3f99d;
+}
+.cm-s-snazzy .cm-bracket {
+    color: #eff0eb;
+}
+.cm-s-snazzy .cm-error {
+    background: #ff5c57;
+    color: #eff0eb;
+}
+
+.cm-s-snazzy .CodeMirror-activeline-background {
+    background: #333333;
+}
+.cm-s-snazzy .CodeMirror-matchingbracket {
+    text-decoration: underline;
+    color: white !important;
+}
