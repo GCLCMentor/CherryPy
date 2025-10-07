@@ -124,6 +124,9 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                         <button id="teacher-dashboard-button" style="font-size: small; margin-left:10px; height:34px; margin-bottom: 2px" type="button" class="my-files">
                             <span style='font-size:19px;'>&#128270;</span> Teacher Panel
                         </button>
+                        <button id="replay-button" style="font-size: small; margin-left:10px; height:34px; display: none;" type="button" class="replay">
+                            <span style='font-size:15px;'>&#9203;</span> REPLAY
+                        </button>
                     <?php endif; ?>
                     <!-- <button style="margin-left:10px; height:34px; font-size: smaller" type="button" class="colab" onclick="redirectColab()"> <svg width="24" height="24" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d=" M 665 375C 633 375 602 388 579 411C 556 434 543 465 543 498C 543 530 556 561 579 584C 602 607 633 620 665 620C 698 620 729 607 752 584C 775 561 788 530 788 498C 788 430 733 375 665 375C 665 375 665 375 665 375M 338 261C 390 261 440 278 481 310C 481 310 424 411 424 411C 401 388 370 375 338 375C 305 375 274 388 251 411C 228 434 215 465 215 498C 215 530 228 561 251 584C 274 607 305 620 338 620C 369 620 399 608 422 587C 422 587 480 686 480 686C 439 717 389 734 338 734C 275 734 215 709 171 665C 126 620 101 560 101 498C 101 367 207 261 338 261C 338 261 338 261 338 261M 665 261C 796 261 902 367 902 498C 902 628 796 734 665 734C 603 734 543 709 498 665C 454 620 429 560 429 498C 429 367 535 261 665 261C 665 261 665 261 665 261"/></svg> Google Colab</button> -->
                     <button style="margin-left:10px; height:36px; padding-top:5px; font-size: small;" type="button" class="colab" onclick="redirectColab()">
@@ -354,6 +357,8 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
         let isRunning = false; // Flag to track execution state
         let shouldStop = false; // Flag to indicate if execution should stop
 
+        var replayData = [];
+
         const editor = CodeMirror(document.getElementById('code-editor'), {
             /*value: `# This is just an initial code snippet that can be helpful for you.\n# You can delete it to start your own project.\n\nimport turtle\n\n# Print a welcome message\nprint("Welcome to CherryPy Web Code Editor!")\n\n# Set up the screen\ns = turtle.Screen()\ns.setup(400,400)\ns.bgcolor("#f8f8f8")\n\n# Set up the turtle\nt = turtle.Turtle()\nt.speed(3)  # 1:slowest, 3:slow, 5:normal, 10:fast, 0:fastest\n\n# Draw a square\nfor i in range(4):\n\tt.forward(100)\n\tt.left(90)\n\n# Finish turtle graphics\nturtle.done()`,*/
             mode: "python",
@@ -368,6 +373,17 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             autocorrect: true,
             matchBrackets: true,
             closeBrackets: true
+        });
+
+        editor.on('change', function(instance, changeObj) {
+            // No grabar los cambios que vienen de la carga inicial de un archivo
+            if (changeObj.origin !== 'setValue') {
+                const snapshot = {
+                    time: new Date().getTime(), // La hora exacta en milisegundos
+                    code: instance.getValue()   // El código completo en ese instante
+                };
+                replayData.push(snapshot);
+            }
         });
 
         // Se activa cada vez que el código en el editor es modificado.
@@ -558,8 +574,8 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
         function saveCode() {
             const code = editor.getValue(); // Obtener el código del editor
-            const studentName = document.getElementById("student-name").value;
             const courseName = document.getElementById("course-selector").value;
+            const studentName = document.getElementById("student-name").value;
             const exerciseName = document.getElementById("exercise-name").value;
 
             // Validar que los campos course-selector y exercise-name no estén vacíos o sean solo espacios
@@ -602,6 +618,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             // Generamos el nombre de archivo ESTABLE, sin el timestamp.
             // Este será el nombre del archivo "maestro".
             const filename = `${cleanCourseName}_${cleanStudentName}_${cleanExerciseName}.py`;
+            const replayFilename = `${cleanCourseName}_${cleanStudentName}_${cleanExerciseName}.replay.json`;
 
             // Guardar en el servidor
             fetch('save_code.php', {
@@ -660,6 +677,18 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                     console.error('Error:', error);
                     alert('\nOops! . . . \nError saving file at the server.');
                 });
+                if (replayData.length > 0) {
+                    fetch('save_replay.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded', },
+                        body: `filename=${encodeURIComponent(replayFilename)}&data=${encodeURIComponent(JSON.stringify(replayData))}`
+                    })
+                        .then(response => response.text())
+                        .then(data => {
+                            console.log('Replay save response:', data); // Muestra la respuesta del guardado del replay
+                        })
+                        .catch(error => console.error('Error saving .replay file:', error));
+                }
         }
 
         function downloadFile() {
@@ -767,7 +796,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                     })
                     .then(code => {
                         editor.setValue(code); // Load the code into the editor
-
+                        replayData = [];
                         // --- LÓGICA AÑADIDA PARA RELLENAR LOS CAMPOS ---
                         // 1. Limpiamos la extensión .py del nombre del archivo
                         const cleanFilename = filenameFromUrl.replace('.py', '');
@@ -815,7 +844,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             if (userConfirmed) {
                 // Clear the code editor
                 editor.setValue(''); // Clear the CodeMirror editor
-
+                replayData = [];
                 // Clear the output and turtle canvas
                 clearOutput();
 
@@ -948,6 +977,43 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                                 const a = document.createElement('a');
                                 a.href = `index.php?file=${encodeURIComponent(fileInfo.filename)}`;
                                 a.textContent = exerciseName;
+
+                                // --- INICIO DE LA MODIFICACIÓN ---
+                                a.addEventListener('click', function(e) {
+                                    e.preventDefault(); // Prevenimos cualquier comportamiento del enlace
+
+                                    const codeUrl = `get_file_content.php?filename=${encodeURIComponent(fileInfo.filename)}`;
+                                    const replayUrl = `get_replay_data.php?filename=${encodeURIComponent(fileInfo.filename.replace('.py', '.replay.json'))}`;
+
+                                    // Hacemos las dos peticiones al mismo tiempo
+                                    Promise.all([
+                                        fetch(codeUrl).then(res => res.json()),
+                                        fetch(replayUrl).then(res => res.json())
+                                    ])
+                                        .then(([codeData, replayHistory]) => {
+                                            // Cargar el código en el editor
+                                            editor.setValue(codeData.content || '');
+
+                                            // ¡LÓGICA DE CONCATENACIÓN!
+                                            // Cargar el historial existente o iniciar uno nuevo
+                                            replayData = Array.isArray(replayHistory) ? replayHistory : [];
+                                            console.log(`Loaded ${replayData.length} previous replay snapshots.`);
+
+                                            // Rellenar los campos del formulario
+                                            const parts = fileInfo.filename.replace('.py', '').split('_');
+                                            if (parts.length >= 3) {
+                                                document.getElementById('course-selector').value = parts[0];
+                                                document.getElementById('exercise-name').value = parts.slice(2).join('_');
+                                            }
+                                            modal.style.display = 'none'; // Cierra la modal
+                                        })
+                                        .catch(error => {
+                                            console.error('Error loading file and/or replay:', error);
+                                            modal.style.display = 'none';
+                                            alert('An error occurred while loading the file.');
+                                        });
+                                });
+                                // --- FIN DE LA MODIFICACIÓN ---
 
                                 // Creamos un span para la fecha
                                 const dateSpan = document.createElement('span');
@@ -1116,7 +1182,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
         // --- TERMINA EL CÓDIGO PARA LA VENTANA MODAL DEL DOCENTE ---
         */
 
-        // --- CÓDIGO PARA LA VENTANA MODAL DEL DOCENTE (VERSIÓN JERÁRQUICA) ---
+        // --- CÓDIGO CORREGIDO PARA LA VENTANA MODAL DEL DOCENTE ---
         document.addEventListener('DOMContentLoaded', (event) => {
             const teacherButton = document.getElementById('teacher-dashboard-button');
             if (!teacherButton) return;
@@ -1160,11 +1226,73 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                                 const ul = document.createElement('ul');
                                 ul.className = 'student-file-list';
                                 data[courseName][studentName].forEach(fileInfo => {
-                                    const exerciseName = fileInfo.filename.split('_')[2]?.replace('.py', '') || fileInfo.filename;
+                                    const exerciseName = fileInfo.filename.split('_').slice(2).join('_').replace('.py', '') || fileInfo.filename;
                                     const li = document.createElement('li');
                                     const a = document.createElement('a');
-                                    a.href = `index.php?file=${encodeURIComponent(fileInfo.filename)}`;
+                                    a.href = '#'; // Usamos # para que sea un enlace válido pero no recargue
                                     a.textContent = exerciseName;
+
+                                    /*a.addEventListener('click', function(e) {
+                                        e.preventDefault(); // Evita cualquier comportamiento por defecto del enlace
+
+                                        // --- LÍNEA CORREGIDA ---
+                                        // Ahora usamos 'filename' que sí existe en tu data.
+                                        fetch(`get_file_content.php?filename=${encodeURIComponent(fileInfo.filename)}`)
+                                            .then(response => response.json())
+                                            .then(data => {
+                                                if (data.error) {
+                                                    alert('Error: ' + data.error);
+                                                } else {
+                                                    editor.setValue(data.content);
+                                                    replayData = []; // Reinicia el replay
+
+                                                    // Rellenar los campos del formulario
+                                                    document.getElementById('course-selector').value = courseName;
+                                                    document.getElementById('student-name').value = studentName.replace(/-/g, ' ');
+                                                    document.getElementById('exercise-name').value = exerciseName;
+
+                                                    // Muestra el botón de REPLAY
+                                                    document.getElementById('replay-button').style.display = 'inline-block';
+
+                                                    modal.style.display = 'none'; // Cierra la modal
+                                                }
+                                            })
+                                            .catch(error => console.error('Error loading student file:', error));
+                                    });*/
+
+                                    // --- INICIO DE LA MODIFICACIÓN ---
+                                    a.addEventListener('click', function(e) {
+                                        e.preventDefault();
+
+                                        const codeUrl = `get_file_content.php?filename=${encodeURIComponent(fileInfo.filename)}`;
+                                        const replayUrl = `get_replay_data.php?filename=${encodeURIComponent(fileInfo.filename.replace('.py', '.replay.json'))}`;
+
+                                        Promise.all([
+                                            fetch(codeUrl).then(res => res.json()),
+                                            fetch(replayUrl).then(res => res.json())
+                                        ])
+                                            .then(([codeData, replayHistory]) => {
+                                                editor.setValue(codeData.content || '');
+
+                                                // ¡LÓGICA DE CONCATENACIÓN!
+                                                replayData = Array.isArray(replayHistory) ? replayHistory : [];
+                                                console.log(`Loaded ${replayData.length} previous replay snapshots.`);
+
+                                                document.getElementById('course-selector').value = courseName;
+                                                document.getElementById('student-name').value = studentName.replace(/-/g, ' ');
+                                                document.getElementById('exercise-name').value = exerciseName;
+
+                                                document.getElementById('replay-button').style.display = 'inline-block';
+                                                modal.style.display = 'none';
+                                            })
+                                            .catch(error => {
+                                                console.error('Error loading student file/replay:', error);
+                                                modal.style.display = 'none';
+                                                alert('An error occurred while loading the file.');
+                                            });
+                                    });
+                                    // --- FIN DE LA MODIFICACIÓN ---
+
                                     const dateSpan = document.createElement('span');
                                     dateSpan.className = 'file-date';
                                     dateSpan.textContent = fileInfo.date;
@@ -1243,6 +1371,210 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             }
         });
 
+        // --- INICIO DE LA LÓGICA DE REPLAY ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const replayButton = document.getElementById('replay-button');
+            const replayModal = document.getElementById('replayModal');
+            const closeReplayModal = document.getElementById('closeReplayModal');
+
+            let replayEditor = null;
+            let replaySnapshots = [];
+            let playerInterval = null;
+            let currentSnapshotIndex = 0;
+
+            // Inicializar el editor de replay la primera vez que se abre la modal
+            function initializeReplayEditor() {
+                if (!replayEditor) {
+                    replayEditor = CodeMirror(document.getElementById('replay-editor-container'), {
+                        mode: "python",
+                        lineNumbers: true,
+                        theme: "dracula",
+                        lineWrapping: true,  // Enable line wrapping
+                        indentUnit: 4,
+                        tabSize: 4,
+                        readOnly: true, // No se puede editar
+                        scrollbarStyle: "simple"
+                    });
+                }
+            }
+
+            // Función para mostrar el replay
+            replayButton.addEventListener('click', function() {
+                const course = document.getElementById('course-selector').value;
+                let student = document.getElementById('student-name').value;
+                let exercise = document.getElementById('exercise-name').value;
+
+                if (!course || !student || !exercise) {
+                    alert('Cannot start REPLAY. \nCourse, Student or Exercise info is missing.');
+                    return;
+                }
+
+                // Aseguramos que el nombre del archivo sea el correcto
+                student = student.trim().replace(/\s+/g, '-');
+                exercise = exercise.trim().replace(/\s+/g, '-');
+
+                const replayFilename = `${course}_${student}_${exercise}.replay.json`;
+
+                fetch(`get_replay_data.php?filename=${replayFilename}`)
+                    .then(response => {
+                        // 1. Verificamos si la respuesta del servidor es exitosa (ej. status 200 OK).
+                        // Si el archivo no existe, el servidor devuelve un 404 y response.ok será 'false'.
+                        if (!response.ok) {
+                            // Si la respuesta no es exitosa, lanzamos un error para ser atrapado por el .catch()
+                            throw new Error('REPLAY file not found on server.');
+                        }
+                        // 2. Si la respuesta es exitosa, procedemos a convertirla en JSON.
+                        return response.json();
+                    })
+                    .then(data => {
+                        // 3. Si llegamos aquí, tenemos los datos del replay.
+                        // Verificamos que el replay no esté vacío.
+                        if (!data || data.length === 0) {
+                            throw new Error('REPLAY file is empty or invalid.');
+                        }
+
+                        // 4. Si todo está bien, preparamos y mostramos la ventana modal.
+                        replaySnapshots = data;
+                        initializeReplayEditor();
+                        setupPlayer();
+                        replayModal.style.display = 'block';
+                    })
+                    .catch(error => {
+                        // Si en cualquier punto anterior se lanzó un error, caerá aquí.
+                        console.error('Error loading replay file:', error.message);
+                        // Usamos la alerta nativa para garantizar que el mensaje siempre se muestre.
+                        alert('Could not load the REPLAY for this file. \nIt may not exist or is empty.');
+                    });
+            });
+
+            // Controles del reproductor
+            const playPauseBtn = document.getElementById('replay-play-pause-btn');
+            const resetBtn = document.getElementById('replay-reset-btn');
+            const slider = document.getElementById('replay-slider');
+            const timestampEl = document.getElementById('replay-timestamp');
+
+            function setupPlayer() {
+                resetPlayer();
+                slider.max = replaySnapshots.length - 1;
+                if (replaySnapshots.length > 0) {
+                    replayEditor.setValue(replaySnapshots[0].code);
+                }
+            }
+
+            function play() {
+                if (playerInterval) return; // Ya está reproduciendo
+                playPauseBtn.innerHTML = '&#9208;'; // Pausa
+                playerInterval = setInterval(() => {
+                    currentSnapshotIndex++;
+                    if (currentSnapshotIndex >= replaySnapshots.length) {
+                        pause();
+                    } else {
+                        updatePlayerState(currentSnapshotIndex);
+                    }
+                }, 150); // Velocidad de reproducción (150ms)
+            }
+
+            function pause() {
+                clearInterval(playerInterval);
+                playerInterval = null;
+                playPauseBtn.innerHTML = '&#9658;'; // Play
+            }
+
+            function resetPlayer() {
+                pause();
+                currentSnapshotIndex = 0;
+                updatePlayerState(0);
+            }
+
+            function updatePlayerState(index) {
+                if (!replaySnapshots[index]) return;
+                currentSnapshotIndex = index;
+                replayEditor.setValue(replaySnapshots[index].code);
+                slider.value = index;
+
+                // Esto hace que el editor baje automáticamente hasta la última línea visible.
+                replayEditor.scrollTo(null, replayEditor.getScrollInfo().height);
+
+                // Actualizar el timestamp
+                const startTime = replaySnapshots[0].time;
+                const currentTime = replaySnapshots[index].time;
+                const elapsedTime = new Date(currentTime - startTime);
+                const minutes = String(elapsedTime.getUTCMinutes()).padStart(2, '0');
+                const seconds = String(elapsedTime.getUTCSeconds()).padStart(2, '0');
+                timestampEl.textContent = `${minutes}:${seconds}`;
+            }
+
+            playPauseBtn.addEventListener('click', () => {
+                if (playerInterval) {
+                    pause();
+                } else {
+                    play();
+                }
+            });
+
+            resetBtn.addEventListener('click', resetPlayer);
+
+            slider.addEventListener('input', () => {
+                pause();
+                updatePlayerState(parseInt(slider.value, 10));
+            });
+
+            closeReplayModal.onclick = function() {
+                pause();
+                replayModal.style.display = "none";
+            }
+        });
+
+        // Finalmente, modifica la función `loadStudentFile` para mostrar el botón de REPLAY
+        function loadStudentFile(filePath, exerciseName) {
+            fetch(`get_file_content.php?filepath=${encodeURIComponent(filePath)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert('Error: ' + data.error);
+                    } else {
+                        editor.setValue(data.content);
+                        replayData = [];
+                        document.getElementById('exercise-name').value = exerciseName;
+                        document.getElementById('teacherFilesModal').style.display = 'none';
+
+                        // --- AÑADE ESTA LÍNEA ---
+                        document.getElementById('replay-button').style.display = 'inline-block';
+                    }
+                })
+                .catch(error => console.error('Error loading student file:', error));
+        }
+        // --- FIN DE LA LÓGICA DE REPLAY ---
+
+        // --- INICIO: CÓDIGO PARA CARGAR HISTORIAL DE REPLAY AL RECARGAR PÁGINA ---
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Usamos URLSearchParams para leer los parámetros de la URL de forma segura.
+            const urlParams = new URLSearchParams(window.location.search);
+            const fileToLoad = urlParams.get('file');
+
+            // 2. Si hay un parámetro 'file' en la URL, significa que se cargó un archivo.
+            if (fileToLoad) {
+                // 3. Construimos el nombre del archivo de replay correspondiente.
+                const replayFilename = fileToLoad.replace('.py', '.replay.json');
+
+                // 4. Hacemos una petición al servidor para obtener el historial previo.
+                fetch(`get_replay_data.php?filename=${replayFilename}`)
+                    .then(response => response.json())
+                    .then(historyData => {
+                        // 5. Cargamos el historial en nuestra variable 'replayData'.
+                        // Si no hay historial, se inicia como un array vacío.
+                        replayData = Array.isArray(historyData) ? historyData : [];
+                        console.log(`Successfully loaded ${replayData.length} previous replay snapshots for this file.`);
+                    })
+                    .catch(error => {
+                        console.error('Could not load previous replay history:', error);
+                        // Si hay un error, simplemente empezamos con una grabación vacía.
+                        replayData = [];
+                    });
+            }
+        });
+        // --- FIN: CÓDIGO PARA CARGAR HISTORIAL DE REPLAY ---
+
     </script>
 
     <div id="filesModal" class="modal">
@@ -1259,6 +1591,20 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             <span class="close-button">&times;</span>
             <h2>All Student Files</h2>
             <div id="teacherFileListContainer"></div>
+        </div>
+    </div>
+
+    <div id="replayModal" class="modal">
+        <div class="replay-modal-content">
+            <div class="replay-header">
+                <h2>Code Replay</h2>
+                <span id="closeReplayModal" class="close-button">&times;</span>
+            </div>
+            <div id="replay-editor-container"></div>
+            <div class="replay-controls">
+                <button id="replay-reset-btn">&#9194;</button> <button id="replay-play-pause-btn">&#9658;</button> <input type="range" id="replay-slider" min="0" value="0" class="slider">
+                <span id="replay-timestamp">00:00</span>
+            </div>
         </div>
     </div>
 
