@@ -1,4 +1,26 @@
-<?php include '../auth_check.php';
+<?php
+
+/**
+ * @proyecto        CherryPy (parte de la suite CherryTools)
+ *                  Un entorno de desarrollo (IDE) de Python que funciona en el navegador, impulsado por Skulpt.
+ *                  La implementación de Python se ejecuta directamente en un navegador web, utilizando JavaScript.
+ *                  Permite que los estudiantes escriban y ejecuten código Python en el lado del cliente, sin necesidad de plugins, preprocesamiento o un servidor.
+ *                  El código Python se compila a JavaScript, lo que permite que se ejecute de forma instantánea en cualquier página web.
+ * @archivo         index.php
+ * @autor           Santos Martínez M. / Docente de Pensamiento Computacional
+ * @creación        30-Sep-2024 · Última actualización: 08-Oct-2025.
+ * @licencias
+ *                  - Skulpt (MIT License) — https://github.com/skulpt/skulpt/blob/master/LICENSE
+ *                  - CodeMirror (MIT License) — https://codemirror.net/LICENSE
+ * @version         1.3
+ * @tecnologías     Skulpt, CodeMirror.
+ * @descripción     Este es el archivo principal del editor de código CherryPy.
+ *                  Maneja la interfaz de usuario, la inicialización del editor,
+ *                  la ejecución de código y la gestión de archivos tanto para
+ *                  estudiantes como para el docente.
+ */
+
+include '../auth_check.php';
 
 $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
@@ -11,10 +33,10 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CherryPy Code Editor - GCLC</title>
     <link rel="icon" type="image/x-icon" href="images/favicon.ico">
-    <link rel="stylesheet" href="css/styles.css?v=1.2">
+    <link rel="stylesheet" href="css/styles.css?v=1.3.7">
     <link rel="stylesheet" href="css/simplescrollbars.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
-    <link rel="stylesheet" href="theme/3024-day.css">
+    <!-- <link rel="stylesheet" href="theme/3024-day.css">
     <link rel="stylesheet" href="theme/3024-night.css">
     <link rel="stylesheet" href="theme/abbott.css">
     <link rel="stylesheet" href="theme/abcdef.css">
@@ -26,9 +48,9 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <link rel="stylesheet" href="theme/base16-light.css">
     <link rel="stylesheet" href="theme/blackboard.css">
     <link rel="stylesheet" href="theme/cobalt.css">
-    <link rel="stylesheet" href="theme/colorforth.css">
+    <link rel="stylesheet" href="theme/colorforth.css"> -->
     <link rel="stylesheet" href="theme/dracula.css">
-    <link rel="stylesheet" href="theme/duotone-dark.css">
+    <!-- <link rel="stylesheet" href="theme/duotone-dark.css">
     <link rel="stylesheet" href="theme/duotone-light.css">
     <link rel="stylesheet" href="theme/eclipse.css">
     <link rel="stylesheet" href="theme/elegant.css">
@@ -78,7 +100,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <link rel="stylesheet" href="theme/idea.css">
     <link rel="stylesheet" href="theme/darcula.css">
     <link rel="stylesheet" href="theme/yonce.css">
-    <link rel="stylesheet" href="theme/zenburn.css">
+    <link rel="stylesheet" href="theme/zenburn.css"> -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
@@ -89,6 +111,20 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <script src="js/simplescrollbars.js"></script>
     <script src="https://apis.google.com/js/api.js" async defer></script>
     <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/scroll/simplescrollbars.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/fold/foldgutter.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/fold/foldcode.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/fold/foldgutter.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/fold/brace-fold.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/fold/indent-fold.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/dialog/dialog.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/search/search.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/search/searchcursor.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/search/jump-to-line.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/dialog/dialog.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/selection/active-line.js"></script>
 </head>
 
 <body>
@@ -305,8 +341,8 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
                     <div class="form-buttons-group">
                         <button style="margin-left:10px; font-size: smaller; height:34px" type="button" class="save" onclick="saveCode()"> <span style='font-size:19px;'>&#9112; </span> Save</button>
-                        <button style="margin-left:10px; font-size: smaller; height:34px" id="download-button" style="font-size: small;" type="button" class="download" onclick="downloadFile()"> <span style='font-size:19px;'>&#8628; </span> Download .py</button>
-                        <button style="margin-left:10px; font-size: smaller; height:34px" id="share-button" style="font-size: small;" type="button" class="share" onclick="shareURL()"> <span style='font-size:19px;'>&#8644; </span> Share URL</button>
+                        <button style="margin-left:10px; font-size: smaller; height:34px" id="download-button" type="button" class="download" onclick="downloadFile()"> <span style='font-size:19px;'>&#8628; </span> Download .py</button>
+                        <button style="margin-left:10px; font-size: smaller; height:34px" id="share-button" type="button" class="share" onclick="shareURL()"> <span style='font-size:19px;'>&#8644; </span> Share URL</button>
                     </div>
                 </div>
             </div>
@@ -359,6 +395,26 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
 
         var replayData = [];
 
+        // Creamos una variable usando el valor de la variable PHP $isTeacher
+        // PHP escribirá 'true' o 'false' directamente en el script.
+        const isUserTeacher = <?php echo (isset($_SESSION['user']) && strtolower($_SESSION['user']) == 'smartinezm@gimnasioloscerezos.edu.co') ? 'true' : 'false'; ?>;
+
+        // Creamos un objeto base con los atajos de teclado para todos los usuarios
+        let keymap = {
+            "Ctrl-7": "toggleComment",
+            "Ctrl-F": "findPersistent",
+            "Ctrl-H": "replace",
+        };
+
+        // Si el usuario es el docente, añadimos el atajo especial "Ctrl-M"
+        if (isUserTeacher) {
+            keymap["Ctrl-M"] = function(cm) {
+                const cursor = cm.getCursor();
+                const teacherComment = "# 👨‍🏫💬 Teacher's comment: \n";
+                cm.replaceRange(teacherComment, { line: cursor.line, ch: 0 });
+            };
+        }
+
         const editor = CodeMirror(document.getElementById('code-editor'), {
             /*value: `# This is just an initial code snippet that can be helpful for you.\n# You can delete it to start your own project.\n\nimport turtle\n\n# Print a welcome message\nprint("Welcome to CherryPy Web Code Editor!")\n\n# Set up the screen\ns = turtle.Screen()\ns.setup(400,400)\ns.bgcolor("#f8f8f8")\n\n# Set up the turtle\nt = turtle.Turtle()\nt.speed(3)  # 1:slowest, 3:slow, 5:normal, 10:fast, 0:fastest\n\n# Draw a square\nfor i in range(4):\n\tt.forward(100)\n\tt.left(90)\n\n# Finish turtle graphics\nturtle.done()`,*/
             mode: "python",
@@ -372,7 +428,11 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             cursorBlinkRate: 300,
             autocorrect: true,
             matchBrackets: true,
-            closeBrackets: true
+            closeBrackets: true,
+            extraKeys: keymap, // Usamos nuestro objeto de atajos construido dinámicamente
+            foldGutter: true,
+            gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
+            styleActiveLine: true
         });
 
         editor.on('change', function(instance, changeObj) {
@@ -697,7 +757,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                 return;
             }
 
-            // Verificamos si el código ha sido guaradado primero.
+            // Verificamos si el código ha sido guardado primero.
             if (!isCodeSaved) {
                 alert("\nOops! . . . \nChanges have been made to your code. \n\nYou must \'SAVE\' these changes on the server before downloading the file.");
                 return; // Detenemos la función aquí
@@ -734,7 +794,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                 return;
             }
 
-            // Verificamos si el código ha sido guaradado primero.
+            // Verificamos si el código ha sido guardado primero.
             if (!isCodeSaved) {
                 alert("\nOops! . . . \nChanges have been made to your code. \n\nYou must \'SAVE\' these changes on the server before share the file.");
                 return; // Detenemos la función aquí
@@ -1370,10 +1430,16 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                 document.removeEventListener('mouseup', stopResize);
             }
         });
+    </script>
 
+    <?php if (isset($_SESSION['user']) && strtolower($_SESSION['user']) == 'smartinezm@gimnasioloscerezos.edu.co'): ?>
+    <script>
         // --- INICIO DE LA LÓGICA DE REPLAY ---
         document.addEventListener('DOMContentLoaded', function() {
             const replayButton = document.getElementById('replay-button');
+            // Si el botón no existe por alguna razón, no continuamos
+            if (!replayButton) return;
+
             const replayModal = document.getElementById('replayModal');
             const closeReplayModal = document.getElementById('closeReplayModal');
 
@@ -1524,7 +1590,10 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                 replayModal.style.display = "none";
             }
         });
+    </script>
+    <?php endif; ?>
 
+    <script>
         // Finalmente, modifica la función `loadStudentFile` para mostrar el botón de REPLAY
         function loadStudentFile(filePath, exerciseName) {
             fetch(`get_file_content.php?filepath=${encodeURIComponent(filePath)}`)

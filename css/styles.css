@@ -517,7 +517,7 @@ button.teacher-dashboard-button:hover {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    min-width: 250px !important; /* Ancho mínimo de seguridad */
+    /* min-width: 250px !important;  Ancho mínimo de seguridad */
 }
 
 /* Ancho inicial de los paneles (el JS lo controlará después) */
@@ -656,3 +656,79 @@ button.teacher-dashboard-button:hover {
     font-size: 16px;
     min-width: 50px;
 }
+
+/* ============================================================= */
+/* === INICIO: ESTILOS PERSONALIZADOS PARA CODEMIRROR ADDONS === */
+/* ============================================================= */
+
+/* 1. Hace que el resaltado de la línea actual sea más sutil */
+.CodeMirror-activeline-background {
+    background-color: rgba(255, 255, 255, 0.03) !important; /* Un blanco semitransparente sobre el fondo oscuro */
+    top: 1px !important;
+    bottom: 1px !important;
+}
+
+/* 2. Oculta el mensaje de ayuda sobre expresiones regulares (RegExp) */
+/* El mensaje "(Use /re/ syntax...)" es un 'span' dentro del campo de búsqueda */
+.CodeMirror-search-hint {
+    display: none !important;
+}
+
+/* 3. Cambia los estilos de la barra de búsqueda y reemplazo */
+/* Estilo general del diálogo */
+.CodeMirror-dialog {
+    background-color: #000000 !important; /* Un fondo oscuro, similar a Dracula */
+    color: #00fd3f !important;             /* Texto claro */
+    border: 1px solid #6272a4 !important;  /* Borde con el color de los comentarios de Dracula */
+    border-radius: 5px !important;
+    padding: 8px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
+}
+
+/* Estilo del campo de texto (input) dentro del diálogo */
+.CodeMirror-dialog input {
+    background-color: #000000 !important; /* Fondo del input */
+    color: #ffffff !important;             /* Color del texto que se escribe */
+    border: 1px solid #44475a !important;  /* Borde del input */
+    border-radius: 3px !important;
+    padding: 4px !important;
+}
+
+/* Cambia el color del cursor en el campo de texto de búsqueda */
+.CodeMirror-dialog input:focus {
+    outline: none;
+    border-color: #bd93f9; /* Borde morado de Dracula al enfocar */
+}
+
+.CodeMirror-search-field {
+    width: 19em !important;
+}
+
+/* Estilo base para los botones "Yes", "No", "All", "Stop" */
+.CodeMirror-dialog button {
+    background-color: #44475a;  /* Fondo gris-azulado de Dracula */
+    color: #f8f8f2;             /* Texto blanco */
+    border: 1px solid #6272a4;  /* Borde de color comentario */
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    margin: 0 4px; /* Espacio entre los botones */
+    transition: background-color 0.2s, transform 0.1s; /* Transición suave */
+}
+
+/* Estilo al pasar el ratón por encima (hover) */
+.CodeMirror-dialog button:hover {
+    background-color: #6272a4; /* Se ilumina con el color del borde */
+    border-color: #bd93f9;    /* Borde morado para destacar */
+}
+
+/* Estilo al hacer clic (active) */
+.CodeMirror-dialog button:active {
+    background-color: #282a36; /* Un fondo más oscuro al presionar */
+    transform: translateY(1px); /* Efecto de "presionado" */
+}
+
+/* =================================================================== */
+/* === FIN: ESTILOS PERSONALIZADOS PARA CODEMIRROR ADDONS === */
+/* =================================================================== */
