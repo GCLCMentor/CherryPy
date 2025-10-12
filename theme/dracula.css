@@ -9,7 +9,7 @@
 
 
 .cm-s-dracula.CodeMirror, .cm-s-dracula .CodeMirror-gutters {
-  background-color: #1e2027 !important;
+  background-color: #1e2027;
   color: #97e3e1 !important;
   border: none;
 }

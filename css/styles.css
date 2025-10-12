@@ -25,13 +25,13 @@ body.dark-mode {
 
 .CodeMirror {
     /* Set height, width, borders, and global font properties here */
-    font-family: monospace !important;
-    font-size: 15px;
-    line-height: 150%;
+    font-family: Monaco, Menlo, "Ubuntu Mono", Consolas, source-code-pro, monospace !important;
+    font-size: 18px !important;
+    line-height: 135% !important;
     height: 600px !important;
     /*color: black;*/
     border-right: 1px solid #888888;
-    background-color: #1e1e1e !important;
+    background-color: #171b28 !important;
     padding:0 0 0 10px !important;
     margin-botton: 0 !important;
 }
@@ -43,7 +43,7 @@ body.dark-mode {
 }
 
 .dark-mode .CodeMirror {
-    background-color: #1e1e1e;
+    background-color: #171b28 !important;
     color: white;
     line-height: 150%;
 }
@@ -81,12 +81,12 @@ body.dark-mode {
 }
 
 .CodeMirror-lines {
-    padding: 20px 0 0 0 !important;
+    padding: 11px 0 0 0 !important;
 }
 
 .output-container {
     font-family: monospace !important;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 150%;
     /*margin: 10px 0 0 0 !important;;*/
     padding: 0 10px 0 0 !important;
@@ -663,7 +663,7 @@ button.teacher-dashboard-button:hover {
 
 /* 1. Hace que el resaltado de la línea actual sea más sutil */
 .CodeMirror-activeline-background {
-    background-color: rgba(255, 255, 255, 0.03) !important; /* Un blanco semitransparente sobre el fondo oscuro */
+    background-color: rgba(255, 255, 255, 0.06) !important; /* Un blanco semitransparente sobre el fondo oscuro */
     top: 1px !important;
     bottom: 1px !important;
 }
@@ -730,5 +730,33 @@ button.teacher-dashboard-button:hover {
 }
 
 /* =================================================================== */
-/* === FIN: ESTILOS PERSONALIZADOS PARA CODEMIRROR ADDONS === */
+/* === INICIO: ESTILOS PARA LAS LÍNEAS DE INDENTACIÓN (GUIDES) === */
 /* =================================================================== */
+/* Hacemos que la guía sea un contenedor para nuestra línea virtual */
+.cm-indent-guide {
+    position: relative;
+}
+
+/* Creamos la línea virtual que se extenderá para cerrar los huecos */
+.cm-indent-guide::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 1px;
+
+    /* La clave: Hacemos la línea más alta que su contenedor */
+    /* para que invada el espacio del 'line-height' y se conecte. */
+    top: -3px;
+    height: 128%;
+}
+
+/* 1. Estilo para la línea de indentación normal (continua) */
+.cm-indent-guide::before {
+    background-color: rgba(139, 148, 172, 0.3) !important;
+}
+
+/* 2. Estilo para la línea del bloque activo (brillante y continua) */
+/* Recuerda tener 'highlightActive: true' en tu JS para que esto funcione. */
+.cm-indent-guide.cm-indent-guide-active::before {
+    background-color: rgba(189, 147, 249, 0.85) !important;
+}

@@ -125,6 +125,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/search/jump-to-line.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/dialog/dialog.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/selection/active-line.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/codemirror-addon-indent-guide@1.0.1/dist/indent-guide.min.js"></script>
 </head>
 
 <body>
@@ -404,6 +405,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             "Ctrl-7": "toggleComment",
             "Ctrl-F": "findPersistent",
             "Ctrl-H": "replace",
+            "Shift-Tab": "indentLess"
         };
 
         // Si el usuario es el docente, añadimos el atajo especial "Ctrl-M"
@@ -414,6 +416,33 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
                 cm.replaceRange(teacherComment, { line: cursor.line, ch: 0 });
             };
         }
+
+        // --- LÓGICA INTELIGENTE PARA LA TECLA ENTER! ---
+        keymap["Enter"] = function(cm) {
+            const cursor = cm.getCursor();
+            const line = cm.getLine(cursor.line);
+
+            // REGLA 1: "Sentido Común" para escapar de un bloque.
+            // Si la línea actual está completamente vacía (solo espacios),
+            // el usuario quiere salir. Rompemos la indentación.
+            if (line.trim() === "") {
+                // Reemplazamos los espacios de la línea actual por un simple salto de línea.
+                cm.replaceRange("\n", { line: cursor.line, ch: 0 }, cursor);
+                return; // Misión cumplida, no hacemos nada más.
+            }
+
+            // REGLA 2: "Sentido Común" para insertar una línea arriba.
+            // Si el cursor está al principio de cualquier línea con contenido,
+            // el usuario quiere un espacio limpio arriba, no una indentación fantasma.
+            if (cursor.ch === 0) {
+                cm.replaceRange("\n", { line: cursor.line, ch: 0 });
+                return; // Misión cumplida.
+            }
+
+            // PARA TODOS LOS DEMÁS CASOS (líneas con código, líneas que terminan en ':', etc.)
+            // le pasamos el control al comportamiento por defecto del editor, que es perfecto.
+            return CodeMirror.Pass;
+        };
 
         const editor = CodeMirror(document.getElementById('code-editor'), {
             /*value: `# This is just an initial code snippet that can be helpful for you.\n# You can delete it to start your own project.\n\nimport turtle\n\n# Print a welcome message\nprint("Welcome to CherryPy Web Code Editor!")\n\n# Set up the screen\ns = turtle.Screen()\ns.setup(400,400)\ns.bgcolor("#f8f8f8")\n\n# Set up the turtle\nt = turtle.Turtle()\nt.speed(3)  # 1:slowest, 3:slow, 5:normal, 10:fast, 0:fastest\n\n# Draw a square\nfor i in range(4):\n\tt.forward(100)\n\tt.left(90)\n\n# Finish turtle graphics\nturtle.done()`,*/
@@ -432,7 +461,18 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             extraKeys: keymap, // Usamos nuestro objeto de atajos construido dinámicamente
             foldGutter: true,
             gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
-            styleActiveLine: true
+            //indentGuide: true,
+            indentGuide: {
+                // Le decimos al addon que SÍ queremos resaltar el bloque activo.
+                highlightActive: true
+            },
+            styleActiveLine: true,
+            smartIndent: true
+        });
+
+        // --- THIS BLOCK FIX THE SCROLLING ---
+        editor.on("change", function() {
+            editor.scrollIntoView({line: editor.getCursor().line, ch: 0}, 50);
         });
 
         editor.on('change', function(instance, changeObj) {
@@ -462,7 +502,7 @@ $userName = isset($_SESSION['name']) ? $_SESSION['name'] : 'Guest';
             editor.setValue('');
         } else {
             // Set default content for normal load
-            editor.setValue(`# Welcome! This sample code demonstrates a basic Turtle graphics drawing. Feel free to experiment with it or replace it with your own code to get started.\n\nimport turtle\n\n# Print a welcome message\nprint("Welcome to CherryPy Web Code Editor!")\n\n# Set up the screen\ns = turtle.Screen()\ns.setup(400,400)\ns.bgcolor("#f8f8f8")\n\n# Set up the turtle\nt = turtle.Turtle()\nt.speed(3)  # 1:slowest, 3:slow, 5:normal, 10:fast, 0:fastest\n\n# Draw a square\nfor i in range(4):\n\tt.forward(100)\n\tt.left(90)\n\n# Finish turtle graphics\nturtle.done()`);
+            editor.setValue(`# Welcome! This sample code demonstrates a basic Turtle graphics drawing. Feel free to experiment with it or replace it with your own code to get started.\n\nimport turtle\n\n# Print a welcome message\nprint("Welcome to CherryPy Web Code Editor!")\n\n# Set up the screen\ns = turtle.Screen()\ns.setup(400,400)\ns.bgcolor("#f8f8f8")\n\n# Set up the turtle\nt = turtle.Turtle()\nt.speed(3)  # 1:slowest, 3:slow, 5:normal, 10:fast, 0:fastest\n\n# Draw a square\nfor i in range(4):\n\tt.forward(100)\n\tt.left(90)\n\n# Finish turtle graphics\nturtle.done()\n`);
         }
 
         /*document.getElementById('theme-selector').addEventListener('change', function () {
