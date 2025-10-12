@@ -1,39 +1,49 @@
+/* ====
+   PROYECTO: Editor de Código Python en Navegador
+   ARCHIVO: styles.css
+   DESCRIPCIÓN: Estilos para el editor CodeMirror,
+    consola de salida, modales y controles
+   ==== */
+
+/* ====
+   ESTILOS GLOBALES Y TEMAS
+   ==== */
+
 body {
-    /*margin-top: 80px;*/
     background-color: #2e3b4e !important;
     color: #ededed !important;
     margin: 20px 40px 0 40px !important;
 }
 
 body.light-mode {
-    /*margin-top: 80px;*/
     background-color: white;
     color: black;
 }
 
 body.dark-mode {
-    /*margin-top: 80px;*/
     background-color: #2e3b4e;
     color: white;
 }
 
 .container {
-    background-color: #2e3b4e!important;
+    background-color: #2e3b4e !important;
     color: #ededed !important;
     margin: 40px 40px 0 40px !important;
 }
 
+/* ====
+   ESTILOS DEL EDITOR CODEMIRROR
+   ==== */
+
 .CodeMirror {
-    /* Set height, width, borders, and global font properties here */
     font-family: Monaco, Menlo, "Ubuntu Mono", Consolas, source-code-pro, monospace !important;
     font-size: 18px !important;
     line-height: 135% !important;
     height: 600px !important;
-    /*color: black;*/
-    border-right: 1px solid #888888;
+    border-right: 1px solid #8888;
     background-color: #171b28 !important;
-    padding:0 0 0 10px !important;
-    margin-botton: 0 !important;
+    padding: 0 0 0 10px !important;
+    margin-bottom: 0 !important;
 }
 
 .light-mode .CodeMirror {
@@ -48,28 +58,52 @@ body.dark-mode {
     line-height: 150%;
 }
 
-/* Light Mode Cursor */
+.CodeMirror-lines {
+    padding: 11px 0 0 0 !important;
+}
+
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+    padding: 0 0 0 7px !important;
+}
+
+.CodeMirror-gutters {
+    background-color: #1e1e1e !important;
+    border-right: 1px solid #6666 !important;
+}
+
+/* Cursor del Editor */
 .CodeMirror-cursor {
-    border-left: 9px solid white !important; /* Thicker cursor */
+    border-left: 9px solid white !important;
     border-right: none !important;
-    width: 0 ;
+    width: 0;
     height: 19px !important;
 }
 
 .light-mode .CodeMirror-cursor {
-    border-left: 9px solid black !important; /* Thicker cursor */
+    border-left: 9px solid black !important;
     border-right: none !important;
-    width: 0 ;
+    width: 0;
     height: 19px !important;
 }
 
-/* Dark Mode Cursor */
 .dark-mode .CodeMirror-cursor {
-    border-left: 9px solid white !important; /* Thicker cursor */
+    border-left: 9px solid white !important;
     border-right: none !important;
-    width: 0 ;
+    width: 0;
     height: 19px !important;
 }
+
+/* Resaltado de Línea Activa */
+.CodeMirror-activeline-background {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    top: 1px !important;
+    bottom: 1px !important;
+}
+
+/* ====
+   CONTENEDOR DEL EDITOR
+   ==== */
 
 #code-editor {
     padding: 0 0 0 10px;
@@ -77,44 +111,230 @@ body.dark-mode {
     flex: 1;
     display: flex;
     flex-direction: column;
-    margin-botton: 0 !important;
+    margin-bottom: 0 !important;
 }
 
-.CodeMirror-lines {
-    padding: 11px 0 0 0 !important;
-}
+/* ====
+   CONTENEDOR DE SALIDA (OUTPUT)
+   ==== */
 
 .output-container {
     font-family: monospace !important;
     font-size: 16px;
     line-height: 150%;
-    /*margin: 10px 0 0 0 !important;;*/
     padding: 0 10px 0 0 !important;
     flex: 1;
     display: flex;
     flex-direction: column;
     position: relative;
-    /*height: 618px !important;*/
     height: 650px !important;
 }
 
 #output {
-    padding: 10px;
-    flex: 1;
-    border: 1px solid #888888;
-    overflow: auto;
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 11px 5px 0 12px;
+    word-wrap: break-word;
+    border: 1px solid #8888;
 }
 
+/* Scrollbar Personalizado */
+#output::-webkit-scrollbar {
+    width: 12px;
+}
+
+#output::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#output::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+#output::-webkit-scrollbar-thumb:hover {
+    background-color: #ccc;
+}
+
+/* ====
+   CANVAS DE TURTLE
+   ==== */
+
 #turtle-canvas {
-    border: 1px solid #888888;
+    border: 1px solid #8888;
     overflow-x: auto;
     overflow-y: visible;
     background-color: white;
-    display:flex;
+    display: flex;
     flex-wrap: wrap;
-    align-content:center;
+    align-content: center;
     flex-direction: column;
     justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Retícula del Canvas */
+#grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    display: none; /* Oculto por defecto */
+}
+
+/* Mostrar el grid cuando tiene la clase 'visible' */
+#grid-overlay.visible {
+    display: block !important;
+}
+
+/* Mostrar las etiquetas SOLO cuando el grid está visible */
+#grid-overlay.visible .axis-label {
+    display: inline-block !important;
+}
+
+/* Ocultar las etiquetas por defecto */
+.axis-label {
+    display: none;
+}
+
+#grid-pattern {
+    position: absolute;
+    width: 2000px;
+    height: 2000px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background-image:
+            linear-gradient(to right, rgba(99, 96, 96, 0.2) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(99, 96, 96, 0.2) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Ejes Centrales */
+.grid-axis-y {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background-color: rgba(255, 128, 128, 0.4);
+    transform: translateX(-50%);
+}
+
+.grid-axis-x {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background-color: rgba(255, 128, 128, 0.4);
+    transform: translateY(-50%);
+}
+
+/* Etiquetas de los Ejes */
+.axis-label {
+    position: absolute;
+    font-family: Monaco, Menlo, "Ubuntu Mono", Consolas, source-code-pro, monospace;
+    font-size: 12px;
+    color: rgb(255, 255, 255);
+    padding: 1px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+    z-index: 999;
+    background-color: #9b30309c;
+}
+
+#label-y-max {
+    top: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#label-y-min {
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#label-x-max {
+    right: 0px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#label-x-min {
+    left: 0px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#coords-display {
+    font-family: Monaco, Menlo, "Ubuntu Mono", Consolas, source-code-pro, monospace;
+    font-size: 14px;
+    color: #f8f8f2;
+    background-color: #282a36;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-right: auto;
+    margin-left: 15px;
+}
+
+/* ====
+   DIVISOR REDIMENSIONABLE
+   ==== */
+
+.resizable-container {
+    display: flex;
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+}
+
+.resizable-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#editor-panel {
+    width: 55%;
+    flex-shrink: 0;
+}
+
+#output-panel {
+    flex-grow: 1;
+}
+
+#drag-bar {
+    width: 3px;
+    cursor: col-resize;
+    flex-shrink: 0;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+#drag-bar:hover {
+    background-color: #6272a4;
+}
+
+#code-editor,
+.output-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.CodeMirror {
+    flex: 1 !important;
+    height: auto !important;
 }
 
 .divider {
@@ -127,17 +347,11 @@ body.dark-mode {
     z-index: 1;
 }
 
-.CodeMirror pre.CodeMirror-line,.CodeMirror pre.CodeMirror-line-like {
-    padding: 0 0 0 7px !important;
-}
-
-.CodeMirror-gutters {
-    background-color: #1e1e1e !important;
-    border-right: 1px solid #666666 !important;
-}
+/* ====
+   BOTONES
+   ==== */
 
 button {
-    /*padding: 10px 15px;*/
     border: none !important;
     border-radius: 5px !important;
     color: white !important;
@@ -147,77 +361,126 @@ button {
 }
 
 button.run {
-    background-color: #4CAF50; /* Green */
+    background-color: #4CAF50;
 }
 
 button.stop {
-    background-color: #f44336; /* Red */
+    background-color: #f44336;
 }
 
 button.clear {
-    background-color: #A8DAB8; /* Orange */
-    color: black !important; /* Black text for better contrast */
+    background-color: #A8DAB8;
+    color: black !important;
 }
 
 button.save {
-    background-color: #6A2C91; /* Blue */
+    background-color: #6A2C91;
 }
 
 button.download {
-    background-color: #6A2C91; /* Purple */
+    background-color: #6A2C91;
 }
 
 button.share {
-    background-color: #6A2C91; /* Purple */
+    background-color: #6A2C91;
 }
 
 button.new {
-    background-color: #b58900; /* Yellow */
-    color: black !important; /* Black text for better contrast */
+    background-color: #b58900;
+    color: black !important;
 }
 
 button.colab {
     background-color: #131314;
-    color: white !important;; /* White text for better contrast */
+    color: white !important;
 }
 
 button.replay {
     background-color: #ff8b00;
-    color: white !important;; /* White text for better contrast */
+    color: white !important;
 }
 
-canvas {
-    /*margin-top: 0 !important;*/
+button.my-files {
+    background-color: #267c7f;
+    color: white !important;
+    border: none !important;
+    padding: 3px 10px !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s !important;
 }
 
-/* Estilos para la Ventana Modal */
+button.my-files:hover {
+    background-color: #7184b8 !important;
+}
+
+button.teacher-dashboard-button {
+    background-color: #ffb86c;
+    color: black !important;
+    border: none !important;
+    padding: 3px 10px !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s !important;
+}
+
+button.teacher-dashboard-button:hover {
+    background-color: #7184b8 !important;
+}
+
+.grid-button {
+    margin-right: 15px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    background-color: #44475a !important;
+    border: 1px solid #6272a4 !important;
+    color: #f8f8f2 !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s !important;
+}
+
+.grid-button:hover {
+    background-color: #6272a4 !important;
+}
+
+.grid-button:active,
+.grid-button.active {
+    background-color: #50fa7b !important;
+    color: #282a36 !important;
+    border-color: #50fa7b !important;
+}
+
+/* ====
+   MODALES
+   ==== */
+
 .modal {
-    display: none; /* Oculta por defecto */
-    position: fixed; /* Se queda en su sitio */
-    z-index: 1000; /* Se muestra por encima de todo */
+    display: none;
+    position: fixed;
+    z-index: 1000;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
-    overflow: auto; /* Permite scroll si es necesario */
-    background-color: rgba(0,0,0,0.6); /* Fondo negro semitransparente */
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
 }
 
 .modal-content {
-    background-color: #282a36 !important; /* Color de fondo similar al tema dracula */
+    background-color: #282a36 !important;
     color: #f8f8f2 !important;
-    margin: 5% auto; /* 5% desde arriba y centrado horizontalmente */
+    margin: 5% auto;
     padding: 20px;
     border: 1px solid #888;
     width: 80%;
     max-width: 500px;
     border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 .close-button {
     color: #aaa;
-    float: right;
     font-size: 28px;
     font-weight: bold;
 }
@@ -229,362 +492,61 @@ canvas {
     cursor: pointer;
 }
 
-#fileListContainer ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-#fileListContainer li {
-    display: flex; /* Habilita flexbox para alinear elementos */
-    justify-content: space-between; /* Pone espacio entre el nombre y la fecha */
-    align-items: center; /* Centra verticalmente */
-    padding: 12px 8px; /* Un poco más de espacio */
-    border-bottom: 1px solid #44475a;
-}
-
-#fileListContainer li:last-child {
-    border-bottom: none;
-}
-
-#fileListContainer a {
-    text-decoration: none;
-    color: #8be9fd; /* Un color cian brillante para los enlaces */
-    font-size: 1.1em;
-}
-
-#fileListContainer a:hover {
-    text-decoration: underline;
-}
-
-#teacherFileListContainer ul {
-    list-style-type: none;
-    padding: 0;
-}
-
-#teacherFileListContainer li {
-    display: flex; /* Habilita flexbox para alinear elementos */
-    justify-content: space-between; /* Pone espacio entre el nombre y la fecha */
-    align-items: center; /* Centra verticalmente */
-    padding: 12px 8px; /* Un poco más de espacio */
-    border-bottom: 1px solid #44475a;
-}
-
-#teacherFileListContainer li:last-child {
-    border-bottom: none;
-}
-
-#teacherFileListContainer a {
-    text-decoration: none;
-    color: #8be9fd; /* Un color cian brillante para los enlaces */
-    font-size: 1.1em;
-}
-
-#teacherFileListContainer a:hover {
-    text-decoration: underline;
-}
-
-.file-date {
-    font-size: 0.9em;
-    color: #bd93f9; /* Un color lavanda para la fecha */
-    font-style: italic;
-}
-
-/* Estilos para el nuevo botón "Mis Archivos" */
-button.my-files {
-    background-color: #267c7f; /* Un color púrpura/gris del tema Dracula */
-    color: white !important;
-    border: none !important;
-    padding: 3px 10px !important;
-    border-radius: 5px !important;
-    cursor: pointer !important;
-    /*font-family: 'Consolas', 'Menlo', monospace !important;*/
-    transition: background-color 0.3s !important;
-}
-
-button.my-files:hover {
-    background-color: #7184b8 !important; /* Un tono más claro al pasar el mouse */
-}
-
-/* Estilos para la Ventana Modal de Turtle */
+/* Modal de Turtle */
 .modal-turtle {
-    display: none; position: absolute; z-index: 1050; background-color: #fdfdfd;
-    border: 1px solid #ccc; box-shadow: 0 5px 15px rgba(0,0,0,0.3); border-radius: 8px;
-    top: 20%; left: 30%; overflow: hidden;
+    display: none;
+    position: absolute;
+    z-index: 1050;
+    background-color: #fdfdfd;
+    border: 1px solid #ccc;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    top: 20%;
+    left: 30%;
+    overflow: hidden;
 }
 
 .modal-turtle .modal-header {
-    padding: 10px 15px; cursor: move; background-color: #44475a; color: white;
-    border-top-left-radius: 8px; border-top-right-radius: 8px;
-    user-select: none; height: 40px; box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    cursor: move;
+    background-color: #44475a;
+    color: white;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    user-select: none;
+    height: 40px;
+    box-sizing: border-box;
 }
 
 .modal-turtle .modal-body {
-    width: 100%; height: calc(100% - 40px); display: flex;
-    justify-content: center; align-items: center; padding: 0; box-sizing: border-box;
-}
-
-#turtle-canvas {
-    position: relative; overflow: hidden; border: 1px solid #ddd;
-}
-
-/* --- Estilos para el Input Integrado en la Consola --- */
-#input-container {
-    display: flex; /* Usamos flexbox para alinear el campo y el botón */
-    margin-top: 10px;
-    border-top: 1px solid #44475a;
-    padding-top: 10px;
-}
-
-#user-input-field {
-    flex-grow: 1; /* Hace que el campo de texto ocupe todo el espacio disponible */
-    background-color: #2e3b4e;
-    color: #ededed !important;
-    border: 1px solid #888888;
-    padding: 6px;
-    /*border-radius: 5px;*/
-    outline: none; /* Quita el borde azul al hacer foco */
-    font-family: 'Consolas', 'Menlo', monospace;
-    font-size: 14px;
-    height: 42px;
-}
-
-#submit-input-button {
-    background-color: #4CAF50; /* Mismo color que el botón "Run" */
-    color: #282a36;
-    border: none;
-    padding: 8px 15px;
-    margin-left: 10px;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-#submit-input-button:hover {
-    background-color: #4CAF50;
-}
-
-/* Estilo para los nombres de estudiantes en el panel del docente */
-#teacherFileListContainer h3 {
-    color: #50fa7b; /* Verde del tema Dracula */
-    margin-top: 20px;
-    margin-bottom: 5px;
-    border-bottom: 1px solid #44475a;
-    padding-bottom: 5px;
-    font-size: 1.2em;
-}
-
-#teacherFileListContainer h3:first-child {
-    margin-top: 0;
-}
-
-button.teacher-dashboard-button {
-    background-color: #ffb86c; /* Un color púrpura/gris del tema Dracula */
-    color: black !important;
-    border: none !important;
-    padding: 3px 10px !important;
-    border-radius: 5px !important;
-    cursor: pointer !important;
-    /*font-family: 'Consolas', 'Menlo', monospace !important;*/
-    transition: background-color 0.3s !important;
-}
-
-button.teacher-dashboard-button:hover {
-    background-color: #7184b8 !important; /* Un tono más claro al pasar el mouse */
-}
-
-/* --- ESTILOS PARA LA LISTA DESPLEGABLE DEL DOCENTE --- */
-
-/* Estilo para el nombre del estudiante (lo hace parecer un botón) */
-.student-toggle {
-    color: #50fa7b; /* Verde del tema */
-    background-color: #44475a; /* Fondo oscuro del tema */
-    padding: 10px;
-    margin-top: 5px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    font-size: 1.1em;
-    user-select: none; /* Evita que el texto se seleccione al hacer clic */
-}
-
-.student-toggle:hover {
-    background-color: #6272a4; /* Un poco más claro al pasar el mouse */
-}
-
-/* Las listas de archivos de los estudiantes estarán ocultas por defecto */
-.student-file-list {
-    display: none;
-    list-style-type: none;
-    padding: 0;
-    margin-left: 15px; /* Una pequeña sangría para que se vea anidado */
-    border-left: 2px solid #44475a;
-}
-
-/* --- ESTILOS PARA LA LISTA DESPLEGABLE JERÁRQUICA --- */
-
-/* Estilo para el CURSO (nivel superior) */
-.course-toggle {
-    background-color: rgba(189, 147, 249, 0.74); /* Un color lavanda para diferenciar */
-    color: #282a36;
-    font-weight: bold;
-    padding: 12px;
-    margin-top: 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    user-select: none;
-    font-size: 1.2em;
-}
-.course-toggle:hover {
-    background-color: #d1a8ff;
-}
-
-/* Contenedor para los estudiantes de un curso (oculto por defecto) */
-.student-list-container {
-    display: none;
-    padding-left: 20px; /* Sangría para anidar visualmente */
-}
-
-/* Ajuste a la lista de archivos para anidarla dentro del estudiante */
-.student-file-list {
-    margin-left: 20px; /* Mayor sangría */
-}
-
-/* --- ESTILOS PARA EL FORMULARIO CON LABELS ARRIBA --- */
-
-/* Contenedor principal del formulario */
-#input-form {
-    display: flex;
-    align-items: flex-end; /* Alinea los grupos de campos y botones en la parte inferior */
-    gap: 30px; /* Espacio entre el grupo de campos y el de botones */
     width: 100%;
-    justify-content: flex-end; /* Empuja todo hacia la derecha */
-}
-
-/* Contenedor para los campos de texto y selectores */
-.form-fields-group {
+    height: calc(100% - 40px);
     display: flex;
-    gap: 15px; /* Espacio entre cada campo */
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Contenedor para cada par de etiqueta y campo (label + input) */
-.form-group {
+.modal-body {
+    position: relative;
     display: flex;
-    flex-direction: column; /* Apila la etiqueta y el campo verticalmente */
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: #282a36;
 }
 
-/* Estilo para todas las etiquetas dentro de los grupos */
-.form-group label {
-    margin-bottom: 5px; /* Espacio entre la etiqueta y el campo */
-    font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif;
-    font-weight: bold;
-    font-size: smaller;
-    color: white;
-}
-
-/* Estilo para los campos de texto y selectores */
-#input-form input[type="text"],
-#input-form select {
-    height: 30px;
-    width: 170px; /* Ancho unificado para los campos */
-    background: #ededed;
-    font-size: small;
-    border: 0;
-    border-radius: 4px; /* Bordes ligeramente redondeados */
-    padding: 0 5px;
-    color: #282a36;
-}
-
-/* Contenedor para los botones */
-.form-buttons-group {
+.header-buttons {
     display: flex;
     align-items: center;
-    /*gap: 10px;  Espacio entre los botones */
-    height: 35px; /* Altura unificada para los botones */
+    gap: 15px;
 }
 
-/* --- ESTILOS PARA EL DIVISOR DESLIZABLE (VERSIÓN DEFINITIVA) --- */
-
-.resizable-container {
-    display: flex; /* <-- La propiedad clave para ponerlos lado a lado */
-    width: 100%;
-    height: 650px;
-    overflow: hidden;
-}
-
-.resizable-panel {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    /* min-width: 250px !important;  Ancho mínimo de seguridad */
-}
-
-/* Ancho inicial de los paneles (el JS lo controlará después) */
-#editor-panel {
-    width: 55%; /* Ancho inicial deseado para el editor */
-    flex-shrink: 0; /* Evita que se encoja más de lo debido */
-}
-#output-panel {
-    flex-grow: 1; /* Ocupa el espacio restante */
-}
-
-#drag-bar {
-    width: 3px;
-    /*background-color: #44475a;*/
-    cursor: col-resize;
-    flex-shrink: 0;
-    user-select: none;
-    transition: background-color 0.2s;
-}
-#drag-bar:hover { background-color: #6272a4; }
-
-/* Reglas para que el contenido interno se expanda */
-#code-editor, .output-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-.CodeMirror {
-    flex: 1 !important;
-    height: auto !important;
-}
-
-/* --- ESTILOS PARA SCROLLBAR UNIFICADO EN EL PANEL DE OUTPUT --- */
-
-/* 1. Hacemos que el div de output sea el que tenga el scroll.
-      Le damos un padding para que el texto no se pegue al borde. */
-#output {
-    flex-grow: 1; /* Ocupa el espacio vertical disponible */
-    overflow-y: auto; /* Muestra el scrollbar vertical SOLO cuando es necesario */
-    overflow-x: hidden; /* Oculta el scrollbar horizontal */
-    padding: 11px 5px 0 12px;
-    word-wrap: break-word; /* Asegura que el texto largo no cause un desbordamiento horizontal */
-}
-
-/* 2. Estilos para la barra de scroll (funciona en Chrome, Edge, Safari) */
-#output::-webkit-scrollbar {
-    width: 12px; /* Ancho de la barra */
-}
-
-/* 3. Estilo del "camino" o fondo de la barra */
-#output::-webkit-scrollbar-track {
-    background: transparent; /* Fondo transparente */
-}
-
-/* 4. Estilo de la pieza que se arrastra (el "pulgar") */
-#output::-webkit-scrollbar-thumb {
-    background-color: #ccc; /* Color gris oscuro */
-    border-radius: 4px; /* Bordes completamente redondeados */
-    border: 2px solid transparent; /* Crea un efecto de padding */
-    background-clip: content-box;
-}
-
-#output::-webkit-scrollbar-thumb:hover {
-    background-color: #ccc; /* Un poco más claro al pasar el mouse */
-}
-
-/* --- ESTILOS PARA LA VENTANA MODAL DE REPLAY --- */
+/* Modal de Replay */
 .replay-modal-content {
     background-color: #282a36;
     margin: 5% auto;
@@ -657,106 +619,268 @@ button.teacher-dashboard-button:hover {
     min-width: 50px;
 }
 
-/* ============================================================= */
-/* === INICIO: ESTILOS PERSONALIZADOS PARA CODEMIRROR ADDONS === */
-/* ============================================================= */
+/* ====
+   LISTAS DE ARCHIVOS
+   ==== */
 
-/* 1. Hace que el resaltado de la línea actual sea más sutil */
-.CodeMirror-activeline-background {
-    background-color: rgba(255, 255, 255, 0.06) !important; /* Un blanco semitransparente sobre el fondo oscuro */
-    top: 1px !important;
-    bottom: 1px !important;
+#fileListContainer ul,
+#teacherFileListContainer ul {
+    list-style-type: none;
+    padding: 0;
 }
 
-/* 2. Oculta el mensaje de ayuda sobre expresiones regulares (RegExp) */
-/* El mensaje "(Use /re/ syntax...)" es un 'span' dentro del campo de búsqueda */
+#fileListContainer li,
+#teacherFileListContainer li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8px;
+    border-bottom: 1px solid #44475a;
+}
+
+#fileListContainer li:last-child,
+#teacherFileListContainer li:last-child {
+    border-bottom: none;
+}
+
+#fileListContainer a,
+#teacherFileListContainer a {
+    text-decoration: none;
+    color: #8be9fd;
+    font-size: 1.1em;
+}
+
+#fileListContainer a:hover,
+#teacherFileListContainer a:hover {
+    text-decoration: underline;
+}
+
+.file-date {
+    font-size: 0.9em;
+    color: #bd93f9;
+    font-style: italic;
+}
+
+#teacherFileListContainer h3 {
+    color: #50fa7b;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #44475a;
+    padding-bottom: 5px;
+    font-size: 1.2em;
+}
+
+#teacherFileListContainer h3:first-child {
+    margin-top: 0;
+}
+
+/* Lista Desplegable de Estudiantes */
+.student-toggle {
+    color: #50fa7b;
+    background-color: #44475a;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 1.1em;
+    user-select: none;
+}
+
+.student-toggle:hover {
+    background-color: #6272a4;
+}
+
+.student-file-list {
+    display: none;
+    list-style-type: none;
+    padding: 0;
+    margin-left: 20px;
+    border-left: 2px solid #44475a;
+}
+
+/* Lista Desplegable de Cursos */
+.course-toggle {
+    background-color: rgba(189, 147, 249, 0.74);
+    color: #282a36;
+    font-weight: bold;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    user-select: none;
+    font-size: 1.2em;
+}
+
+.course-toggle:hover {
+    background-color: #d1a8ff;
+}
+
+.student-list-container {
+    display: none;
+    padding-left: 20px;
+}
+
+/* ====
+   CAMPO DE ENTRADA (INPUT)
+   ==== */
+
+#input-container {
+    display: flex;
+    margin-top: 10px;
+    border-top: 1px solid #44475a;
+    padding-top: 10px;
+}
+
+#user-input-field {
+    flex-grow: 1;
+    background-color: #2e3b4e;
+    color: #ededed !important;
+    border: 1px solid #8888;
+    padding: 6px;
+    outline: none;
+    font-family: 'Consolas', 'Menlo', monospace;
+    font-size: 14px;
+    height: 42px;
+}
+
+#submit-input-button {
+    background-color: #4CAF50;
+    color: #282a36;
+    border: none;
+    padding: 8px 15px;
+    margin-left: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#submit-input-button:hover {
+    background-color: #4CAF50;
+}
+
+/* ====
+   FORMULARIO
+   ==== */
+
+#input-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.form-fields-group {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-family: Lato, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    font-size: smaller;
+    color: white;
+}
+
+#input-form input[type="text"],
+#input-form select {
+    height: 30px;
+    width: 170px;
+    background: #ededed;
+    font-size: small;
+    border: 0;
+    border-radius: 4px;
+    padding: 0 5px;
+    color: #282a36;
+}
+
+.form-buttons-group {
+    display: flex;
+    align-items: center;
+    height: 35px;
+}
+
+/* ====
+   ADDONS DE CODEMIRROR
+   ==== */
+
+/* Diálogo de Búsqueda */
 .CodeMirror-search-hint {
     display: none !important;
 }
 
-/* 3. Cambia los estilos de la barra de búsqueda y reemplazo */
-/* Estilo general del diálogo */
 .CodeMirror-dialog {
-    background-color: #000000 !important; /* Un fondo oscuro, similar a Dracula */
-    color: #00fd3f !important;             /* Texto claro */
-    border: 1px solid #6272a4 !important;  /* Borde con el color de los comentarios de Dracula */
+    background-color: #0000 !important;
+    color: #00fd3f !important;
+    border: 1px solid #6272a4 !important;
     border-radius: 5px !important;
     padding: 8px !important;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5) !important;
 }
 
-/* Estilo del campo de texto (input) dentro del diálogo */
 .CodeMirror-dialog input {
-    background-color: #000000 !important; /* Fondo del input */
-    color: #ffffff !important;             /* Color del texto que se escribe */
-    border: 1px solid #44475a !important;  /* Borde del input */
+    background-color: #0000 !important;
+    color: #ffff !important;
+    border: 1px solid #44475a !important;
     border-radius: 3px !important;
     padding: 4px !important;
 }
 
-/* Cambia el color del cursor en el campo de texto de búsqueda */
 .CodeMirror-dialog input:focus {
     outline: none;
-    border-color: #bd93f9; /* Borde morado de Dracula al enfocar */
+    border-color: #bd93f9;
 }
 
 .CodeMirror-search-field {
     width: 19em !important;
 }
 
-/* Estilo base para los botones "Yes", "No", "All", "Stop" */
 .CodeMirror-dialog button {
-    background-color: #44475a;  /* Fondo gris-azulado de Dracula */
-    color: #f8f8f2;             /* Texto blanco */
-    border: 1px solid #6272a4;  /* Borde de color comentario */
+    background-color: #44475a;
+    color: #f8f8f2;
+    border: 1px solid #6272a4;
     padding: 5px 10px;
     border-radius: 4px;
     cursor: pointer;
     font-size: 12px;
-    margin: 0 4px; /* Espacio entre los botones */
-    transition: background-color 0.2s, transform 0.1s; /* Transición suave */
+    margin: 0 4px;
+    transition: background-color 0.2s, transform 0.1s;
 }
 
-/* Estilo al pasar el ratón por encima (hover) */
 .CodeMirror-dialog button:hover {
-    background-color: #6272a4; /* Se ilumina con el color del borde */
-    border-color: #bd93f9;    /* Borde morado para destacar */
+    background-color: #6272a4;
+    border-color: #bd93f9;
 }
 
-/* Estilo al hacer clic (active) */
 .CodeMirror-dialog button:active {
-    background-color: #282a36; /* Un fondo más oscuro al presionar */
-    transform: translateY(1px); /* Efecto de "presionado" */
+    background-color: #282a36;
+    transform: translateY(1px);
 }
 
-/* =================================================================== */
-/* === INICIO: ESTILOS PARA LAS LÍNEAS DE INDENTACIÓN (GUIDES) === */
-/* =================================================================== */
-/* Hacemos que la guía sea un contenedor para nuestra línea virtual */
+/* Guías de Indentación */
 .cm-indent-guide {
     position: relative;
 }
 
-/* Creamos la línea virtual que se extenderá para cerrar los huecos */
 .cm-indent-guide::before {
     content: '';
     position: absolute;
     left: 0;
     width: 1px;
-
-    /* La clave: Hacemos la línea más alta que su contenedor */
-    /* para que invada el espacio del 'line-height' y se conecte. */
     top: -3px;
     height: 128%;
-}
-
-/* 1. Estilo para la línea de indentación normal (continua) */
-.cm-indent-guide::before {
     background-color: rgba(139, 148, 172, 0.3) !important;
 }
 
-/* 2. Estilo para la línea del bloque activo (brillante y continua) */
-/* Recuerda tener 'highlightActive: true' en tu JS para que esto funcione. */
 .cm-indent-guide.cm-indent-guide-active::before {
     background-color: rgba(189, 147, 249, 0.85) !important;
 }
